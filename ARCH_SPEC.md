@@ -88,6 +88,12 @@ Quy đổi: **x = 0,6567·u ; z = 6 + 0,75·(32 − v)** (plate 44 m × 24 m).
 | Hành lang sau | 35..56 | 5..7,5 | 23,0..36,8 | 24,4..26,25 |
 | Hành lang trước | 38,5..58,5 | 28,5..31 | 25,3..38,4 | 6,75..8,6 |
 
+**Xác nhận từ anh Đăng (24/12/2026) — hướng & lối đi tầng 3:**
+- **Agape Sanctuary xoay mặt về bên TRÁI**: sân khấu ở mép **x nhỏ (~5.3)**, ghế nhìn về −x, thánh giá + 2 dải đèn trên **tường trái x=5.3**; vách hậu ở x=22.3.
+- **Phòng em bé (CRADLE) ở cuối phòng** (sau lưng ghế, x 22.7..25.3) — vách kính nhìn vào hội trường, cửa đi từ hành lang.
+- **Hành lang/sảnh chạy DỌC theo trục sâu** (x 25.3..27.6): **vách gỗ cong ở bên TRÁI** (mặt Agape/CRADLE), **vách kính khung đen ở bên PHẢI**. **Cửa vào Agape nằm ngay sau đường cong, giữa hành lang** (z ≈ 16.5..18.5, cạnh phòng em bé).
+- **Lối đi từ thang máy**: thêm `HÀNH LANG LÕI TRÁI` x 0..5.3, z 20..24.4 nối thang máy (0..5 × 12..20) ra **HÀNH LANG SAU** (mở rộng thành x 5.3..36.8, z 24.4..26.25) → LOBBY → cửa Agape / Hall of Hope. **Agape KHÔNG chiếm hành lang.**
+
 - **Agape 17,3 × 23,25 m ≈ 402 m²**; **Hall of Hope 16,4 × 12,4 m ≈ 203 m²** → tỷ lệ **≈ 2,0×** (đo trực tiếp trên bản đồ: 2,08–2,3×). Agape chiếm nửa trái & nhô ra trước; Hall of Hope là khối giữa–phải (không sát mép sau: sau nó là 03-04/03-05 + STAIR).
 - **LIFTS không nằm ở tầng 3** (bản đồ không có biểu tượng thang máy trên mặt bằng tầng 3 — chỉ còn lại hành lang); giữ LIFTS ở lõi trái (x 0..7, z 8..14) như lối thông tầng.
 - **L4 — ĐO LẠI từ ảnh làm phẳng `refs/f4_rect_grid2.png`** (u 0..65, v 0..41; x = 0,682·u ; z = 30 − 0,79·v):

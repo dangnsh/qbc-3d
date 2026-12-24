@@ -504,10 +504,10 @@ function addRoom(floor, name, x1, z1, x2, z2, color, opts = {}) {
 
   if (!opts.noWalls) {
     const wallH = 1.12, t = 0.14;
-    box(w, wallH, t, cx, y0 + wallH / 2, z1 + t / 2, M.partition, g, { cast: false });
-    box(w, wallH, t, cx, y0 + wallH / 2, z2 - t / 2, M.partition, g, { cast: false });
-    box(t, wallH, d, x1 + t / 2, y0 + wallH / 2, cz, M.partition, g, { cast: false });
-    box(t, wallH, d, x2 - t / 2, y0 + wallH / 2, cz, M.partition, g, { cast: false });
+    if (!opts.openZ1) box(w, wallH, t, cx, y0 + wallH / 2, z1 + t / 2, M.partition, g, { cast: false });
+    if (!opts.openZ2) box(w, wallH, t, cx, y0 + wallH / 2, z2 - t / 2, M.partition, g, { cast: false });
+    if (!opts.openX1) box(t, wallH, d, x1 + t / 2, y0 + wallH / 2, cz, M.partition, g, { cast: false });
+    if (!opts.openX2) box(t, wallH, d, x2 - t / 2, y0 + wallH / 2, cz, M.partition, g, { cast: false });
   }
   if (name && !opts.noLabel) {
     const accent = '#' + new THREE.Color(color).clone().lerp(new THREE.Color(0xffffff), 0.45).getHexString();
@@ -1002,7 +1002,7 @@ addRoom(2, '02-11', 31, 24, 37, 30, RC.classA);
 addRoom(2, 'OFFICE', 37, 14, 44, 24, RC.office);
 
 /* ---------- TẦNG 3: BỐ CỤC ĐÚNG THEO BẢN ĐỒ ĐÃ LÀM PHẲNG (ARCH_SPEC C2) ---------- */
-addRoom(3, 'LIFTS', 0, 12, 5, 20, RC.core);
+addRoom(3, 'LIFTS', 0, 12, 5, 20, RC.core, { openZ2: true });
 addRoom(3, 'AGAPE SANCTUARY', 5.0, 6.0, 22.3, 29.25, RC.sanctuary, { noPad: true, noWalls: true });
 addRoom(3, 'HALL OF HOPE', 27.6, 12.0, 44.0, 24.4, RC.hall2, { noPad: true, noWalls: true });
 addRoom(3, 'STAIR ACCESS', 1.3, 24.4, 5.0, 29.25, RC.core);
@@ -1018,9 +1018,11 @@ addRoom(3, 'CRADLE ROOM', 22.7, 7.1, 25.3, 15.75, RC.nursery, { noWalls: true })
 addRoom(3, '03-01', 27.6, 8.6, 31.8, 12.0, RC.classB);
 addRoom(3, '03-02', 32.2, 8.6, 36.4, 12.0, RC.classA);
 addRoom(3, 'JAM ROOM', 36.4, 6.75, 44.0, 12.0, RC.pantry);
-addRoom(3, 'LOBBY', 25.3, 6.75, 27.6, 24.4, RC.core, { noPad: true, noWalls: true });
+addRoom(3, 'LOBBY', 25.3, 6.0, 27.6, 24.4, RC.core, { noPad: true, noWalls: true });
 addRoom(3, 'LOBBY', 22.3, 15.75, 27.6, 19.9, RC.core, { noPad: true, noWalls: true, noLabel: true });
-addRoom(3, 'HÀNH LANG SAU', 23.0, 24.4, 36.8, 26.25, RC.core, { noWalls: true, opacity: 0.55, padOffset: -0.03 });
+addRoom(3, 'HÀNH LANG LÕI TRÁI', 0.0, 20.0, 5.3, 24.4, RC.core, { noWalls: true, opacity: 0.55, padOffset: -0.03 });
+addRoom(3, 'HÀNH LANG LÕI TRÁI', 0.0, 23.8, 5.7, 26.3, RC.core, { noWalls: true, noLabel: true, opacity: 0.55, padOffset: -0.025 });
+addRoom(3, 'HÀNH LANG SAU', 5.3, 24.4, 36.8, 26.25, RC.core, { noWalls: true, opacity: 0.55, padOffset: -0.03 });
 addRoom(3, 'HÀNH LANG TRƯỚC', 25.3, 6.75, 38.4, 8.6, RC.core, { noWalls: true, opacity: 0.55, padOffset: -0.03 });
 
 /* ---------- TẦNG 4: BỐ CỤC ĐO LẠI THEO BẢN ĐỒ LÀM PHẲNG f4 ---------- */
@@ -1422,25 +1424,34 @@ function hideInPlan(mesh) { mesh.userData.planHide = true; planHide.push(mesh); 
   boxAt(22.38, 27.54, floorY - 0.03, floorY, 15.83, 19.84, I.tileFloor, g, { cast: false });
   // trần phẳng trắng (ẩn khi cắt mái / xem từng tầng)
   hideInPlan(boxAt(22.38, 27.54, ceilY, ceilY + 0.08, 15.82, 19.85, I.ceilWhite, g, { cast: false }));
-  // tường sau trắng kem
-  boxAt(22.42, 27.55, baseY, ceilY, 19.80, 19.90, I.whiteWall, g, { cast: false });
-  // tường trái ốp panel gỗ nâu sáng + đoạn cong ôm vào góc
-  boxAt(22.32, 22.44, baseY, ceilY, 15.95, 19.82, I.woodPanel, g, { cast: false });
+  // tường sau trắng kem (chừa lối hành lang x 25.32..27.55 đi tiếp lên z 24.4)
+  boxAt(22.42, 25.32, baseY, ceilY, 19.80, 19.90, I.whiteWall, g, { cast: false });
+  // tường trái ốp panel gỗ nâu sáng + đoạn cong ôm vào góc, khoét cửa đôi gỗ z 16.5..18.5 mở vào Agape
+  const lobbyDoorTop = 11.25;
+  boxAt(22.32, 22.44, baseY, ceilY, 15.95, 16.50, I.woodPanel, g, { cast: false });
+  boxAt(22.32, 22.44, baseY, ceilY, 18.50, 19.82, I.woodPanel, g, { cast: false });
+  boxAt(22.32, 22.44, lobbyDoorTop, ceilY, 16.50, 18.50, I.woodPanel, g, { cast: false });
   {
     const cw = new THREE.Mesh(new THREE.CylinderGeometry(1.12, 1.12, ceilY - baseY, 28, 1, true, -Math.PI, Math.PI / 2), I.woodPanel);
     cw.position.set(23.45, (baseY + ceilY) / 2, 16.95); cw.castShadow = false; cw.receiveShadow = true; g.add(cw);
-    for (let y = 9.5; y < ceilY; y += 1.1) boxAt(22.30, 22.48, y, y + 0.04, 16.0, 19.7, I.woodDark, g, { cast: false });
+    for (let y = 9.5; y < ceilY; y += 1.1) {
+      if (y + 0.04 < lobbyDoorTop) {
+        boxAt(22.30, 22.48, y, y + 0.04, 16.0, 16.5, I.woodDark, g, { cast: false });
+        boxAt(22.30, 22.48, y, y + 0.04, 18.5, 19.7, I.woodDark, g, { cast: false });
+      } else {
+        boxAt(22.30, 22.48, y, y + 0.04, 16.0, 19.7, I.woodDark, g, { cast: false });
+      }
+    }
+    // cửa đôi gỗ nâu sẫm + khung + tay nắm ngay sau đoạn cong
+    box(0.14, lobbyDoorTop - baseY, 0.14, 22.38, (baseY + lobbyDoorTop) / 2, 16.50, I.woodDark, g, { cast: false });
+    box(0.14, lobbyDoorTop - baseY, 0.14, 22.38, (baseY + lobbyDoorTop) / 2, 18.50, I.woodDark, g, { cast: false });
+    box(0.14, 0.14, 2.14, 22.38, lobbyDoorTop, 17.50, I.woodDark, g, { cast: false });
+    box(0.07, 2.34, 0.94, 22.27, floorY + 1.17, 17.02, I.woodDark, g, { cast: false });
+    box(0.07, 2.34, 0.94, 22.27, floorY + 1.17, 17.98, I.woodDark, g, { cast: false });
+    box(0.05, 0.26, 0.05, 22.22, floorY + 1.08, 17.42, I.chrome, g, { cast: false });
+    box(0.05, 0.26, 0.05, 22.22, floorY + 1.08, 17.58, I.chrome, g, { cast: false });
   }
-  // vách kính khung đen sát sàn–trần mặt phải (x = 27.53)
-  {
-    const gl = new THREE.Mesh(new THREE.BoxGeometry(0.04, ceilY - floorY - 0.1, 3.75), M.glassLite);
-    gl.position.set(27.53, (floorY + ceilY) / 2, 17.83); gl.castShadow = false; gl.receiveShadow = false; g.add(gl);
-    for (let z = 15.95; z <= 19.75; z += 0.95) box(0.12, ceilY - floorY, 0.10, 27.53, (floorY + ceilY) / 2, z, M.frameDark, g, { cast: false });
-    box(0.12, ceilY - floorY, 0.12, 27.53, (floorY + ceilY) / 2, 19.84, M.frameDark, g, { cast: false });
-    box(0.12, 0.12, 3.85, 27.53, floorY + 0.05, 17.85, M.frameDark, g, { cast: false });
-    box(0.12, 0.12, 3.85, 27.53, ceilY - 0.05, 17.85, M.frameDark, g, { cast: false });
-    box(0.12, 0.10, 3.85, 27.53, 11.20, 17.85, M.frameDark, g, { cast: false });
-  }
+  // (vách kính khung đen mặt phải được dựng liên tục dọc hành lang z 6..24.4 ở khối dưới)
   // 3 hốc tròn giật cấp trên trần, mỗi hốc 1 quạt trần 5 cánh trắng
   for (const fx of [23.75, 25.0, 26.25]) {
     const ring = new THREE.Mesh(new THREE.TorusGeometry(0.46, 0.045, 8, 26), I.ceilWhite);
@@ -1479,6 +1490,48 @@ function hideInPlan(mesh) { mesh.userData.planHide = true; planHide.push(mesh); 
   box(0.28, 0.78, 0.28, 26.55, floorY + 0.39, 16.25, I.whiteWall, g, { cast: false });
   const fanDisc = new THREE.Mesh(new THREE.CircleGeometry(0.20, 16), I.blackMetal);
   fanDisc.position.set(26.55, floorY + 0.50, 16.10); g.add(fanDisc);
+}
+
+/* ---------- HÀNH LANG DỌC TẦNG 3 — x 25.3..27.6, z 6..24.4 ---------- */
+{
+  const g = floorGroups[3], baseY = 8.74, floorY = 8.80, ceilY = 15.12;
+  // sàn gạch nối tiếp sảnh (trừ lòng chỗ phình F1 đã có sàn riêng)
+  boxAt(25.32, 27.56, floorY - 0.03, floorY, 6.05, 15.82, I.tileFloor, g, { cast: false });
+  boxAt(25.32, 27.56, floorY - 0.03, floorY, 19.86, 24.52, I.tileFloor, g, { cast: false });
+  hideInPlan(boxAt(25.32, 27.56, ceilY, ceilY + 0.08, 6.05, 15.82, I.ceilWhite, g, { cast: false }));
+  hideInPlan(boxAt(25.32, 27.56, ceilY, ceilY + 0.08, 19.86, 24.38, I.ceilWhite, g, { cast: false }));
+
+  // mặt trái (x≈25.3): panel gỗ nâu sáng của CRADLE/Agape, chừa cửa kính CRADLE tại z 10.9..12.1
+  const wx1 = 25.30, wx2 = 25.42, cradleDoorTop = 11.32;
+  boxAt(wx1, wx2, baseY, ceilY, 6.05, 10.88, I.woodPanel, g, { cast: false });
+  boxAt(wx1, wx2, cradleDoorTop, ceilY, 10.88, 12.12, I.woodPanel, g, { cast: false });
+  boxAt(wx1, wx2, baseY, ceilY, 12.12, 15.78, I.woodPanel, g, { cast: false });
+  boxAt(wx1, wx2, baseY, ceilY, 19.88, 24.36, I.woodPanel, g, { cast: false });
+  // các đường chỉ ngang tối màu như panel sảnh F1
+  for (const [za, zb] of [[6.1, 10.85], [12.15, 15.75], [19.92, 24.33]]) {
+    for (let y = 9.5; y < ceilY; y += 1.1) boxAt(wx2 - 0.02, wx2 + 0.02, y, y + 0.04, za, zb, I.woodDark, g, { cast: false });
+  }
+  // hai cột gỗ cong ôm miệng chỗ phình (z 15.78..19.88) tạo nét vách cong
+  for (const cz of [15.82, 19.84]) {
+    const col = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, ceilY - baseY, 18), I.woodPanel);
+    col.position.set(25.24, (baseY + ceilY) / 2, cz); col.castShadow = false; col.receiveShadow = true; g.add(col);
+  }
+  // cửa kính CRADLE từ hành lang (z ~11.5) — khung tối + tay nắm
+  box(0.05, 2.30, 1.18, 25.31, floorY + 1.17, 11.50, M.glassLite, g, { cast: false, recv: false });
+  box(0.10, 2.40, 0.10, 25.31, floorY + 1.20, 10.89, M.frameDark, g, { cast: false });
+  box(0.10, 2.40, 0.10, 25.31, floorY + 1.20, 12.11, M.frameDark, g, { cast: false });
+  box(0.10, 0.10, 1.30, 25.31, floorY + 2.36, 11.50, M.frameDark, g, { cast: false });
+  box(0.05, 0.32, 0.05, 25.24, floorY + 1.05, 11.95, I.chrome, g, { cast: false });
+
+  // mặt phải (x≈27.6): curtain wall kính khung đen sát sàn–trần suốt z 6..24.4, chia ô ~1.2 m
+  const gx = 27.58, gy = (floorY + ceilY) / 2, gh = ceilY - floorY;
+  box(0.04, gh - 0.10, 18.30, gx, gy, 15.20, M.glassLite, g, { cast: false, recv: false });
+  box(0.14, 0.12, 18.40, gx, floorY + 0.06, 15.20, M.frameDark, g, { cast: false });
+  box(0.14, 0.12, 18.40, gx, ceilY - 0.06, 15.20, M.frameDark, g, { cast: false });
+  box(0.14, 0.10, 18.40, gx, 11.25, 15.20, M.frameDark, g, { cast: false });
+  for (let z = 6.0; z <= 24.05; z += 1.2) box(0.14, gh, 0.10, gx, gy, z, M.frameDark, g, { cast: false });
+  box(0.14, gh, 0.10, gx, gy, 24.40, M.frameDark, g, { cast: false });
+  addRoundDownlights(g, [[26.45, 7.6], [26.45, 10.8], [26.45, 14.0], [26.45, 21.0], [26.45, 23.4]], ceilY - 0.02, 0.10, I.emitWhite);
 }
 
 /* ---------- F2. HALL OF HOPE — TẦNG 3 (khung mới x 27.6..44.0, z 12.0..24.4) ---------- */
@@ -1604,12 +1657,27 @@ function hideInPlan(mesh) { mesh.userData.planHide = true; planHide.push(mesh); 
   gF.position.set(-3.65, 0, 0.19);
   gF.scale.set(1.081, 1, 0.969);
   root.add(gF);
-  const g = gF;
+  // Xoay 90° nội thất Agape: sân khấu (z cũ lớn) → mép TRÁI x≈5.3, ghế quay về -x,
+  // vách hậu → x≈22.3 (giáp CRADLE), trải kín khung 5.0..22.3 × 6.0..29.25.
+  const gR = new THREE.Group();
+  gR.name = 'F3_Agape_rot90';
+  gR.position.set(27.9249, 0, -6.1669);
+  gR.rotation.y = -Math.PI / 2;
+  gR.scale.set(1.5116, 1, 0.6618);
+  gF.add(gR);
+  const g = gR;
   // tường trắng/trắng kem
   boxAt(8.06, 8.18, baseY, ceilY, 6.1, 30.0, I.whiteWall, g, { cast: false });
   boxAt(23.82, 23.94, baseY, ceilY, 6.1, 30.0, I.whiteWall, g, { cast: false });
   boxAt(8.06, 23.94, baseY, ceilY, 29.88, 30.02, I.creamWall, g, { cast: false });
-  boxAt(8.06, 23.94, baseY, ceilY, 6.02, 6.14, I.whiteWall, g, { cast: false });
+  // vách hậu (z cũ = 6.02..6.14 → x≈22.14..22.23): chừa cửa sổ kính CRADLE z 7.1..15.75
+  // và cửa đôi gỗ vào Agape z 16.5..18.5 (old x tương ứng: 8.797..14.703 và 15.215..16.580)
+  const agapeHead = 11.32;
+  boxAt(8.06, 8.797, baseY, ceilY, 6.02, 6.14, I.whiteWall, g, { cast: false });
+  boxAt(8.797, 14.703, agapeHead, ceilY, 6.02, 6.14, I.whiteWall, g, { cast: false });
+  boxAt(14.703, 15.215, baseY, ceilY, 6.02, 6.14, I.whiteWall, g, { cast: false });
+  boxAt(15.215, 16.580, agapeHead, ceilY, 6.02, 6.14, I.whiteWall, g, { cast: false });
+  boxAt(16.580, 23.94, baseY, ceilY, 6.02, 6.14, I.whiteWall, g, { cast: false });
   // sàn thảm đen khu ngồi + sân khấu gỗ sáng
   boxAt(8.2, 23.8, floorY - 0.03, floorY, 6.2, 25.85, I.carpetBlack, g, { cast: false });
   const st1 = floorY + 0.16, st2 = floorY + 0.32;
@@ -1908,32 +1976,37 @@ function hideInPlan(mesh) { mesh.userData.planHide = true; planHide.push(mesh); 
     addCryChair(g, 21.1, 26.1, yF, 0);
   }
 
-  // Agape 3F: x 22.7..25.3, z 7.1..15.75 — vách kính mặt x = 22.4 chạy theo trục z
+  // Agape 3F CRADLE: x 22.7..25.3, z 7.1..15.75 — vách kính hướng vào Agape tại x = 22.35
   {
     const g = floorGroups[3], x1 = 22.7, x2 = 25.3, z1 = 7.1, z2 = 15.75;
     const yF = LEVEL_BASE[3] + 0.30, gl = z2 - z1, gh = 2.4, cz = (z1 + z2) / 2;
-    // tường bao các mặt còn lại (trong đó có đoạn nối từ vách kính về phòng)
-    boxAt(x2 - 0.14, x2, yF, yF + 1.12, z1, z2, M.partition, g, { cast: false });
-    boxAt(22.4, x2, yF, yF + 1.12, z1, z1 + 0.14, M.partition, g, { cast: false });
-    boxAt(22.4, x2, yF, yF + 1.12, z2 - 0.14, z2, M.partition, g, { cast: false });
-    // vách kính curtain wall + khung đứng tối chia ô
-    box(0.05, gh, gl, 22.4, yF + gh / 2, cz, cryGlassMat, g, { cast: false, recv: false });
-    box(0.14, 0.12, gl, 22.4, yF + gh - 0.06, cz, M.frameDark, g, { cast: false });
-    box(0.14, 0.12, gl, 22.4, yF + 0.06, cz, M.frameDark, g, { cast: false });
+    // sàn nối vách kính về phòng
+    boxAt(22.35, 22.74, 8.77, 8.80, z1, z2, I.tileFloor, g, { cast: false });
+    // tường bao các mặt còn lại, chừa cửa kính từ hành lang ở mặt x=25.3 (z ~11.5)
+    boxAt(x2 - 0.14, x2, yF, yF + 1.12, z1, 10.88, M.partition, g, { cast: false });
+    boxAt(x2 - 0.14, x2, yF, yF + 1.12, 12.12, z2, M.partition, g, { cast: false });
+    boxAt(22.35, x2, yF, yF + 1.12, z1, z1 + 0.14, M.partition, g, { cast: false });
+    boxAt(22.35, x2, yF, yF + 1.12, z2 - 0.14, z2, M.partition, g, { cast: false });
+    // vách kính curtain wall + khung đứng tối chia ô tại x = 22.35 (nhìn vào Agape)
+    box(0.05, gh, gl, 22.35, yF + gh / 2, cz, cryGlassMat, g, { cast: false, recv: false });
+    box(0.14, 0.12, gl, 22.35, yF + gh - 0.06, cz, M.frameDark, g, { cast: false });
+    box(0.14, 0.12, gl, 22.35, yF + 0.06, cz, M.frameDark, g, { cast: false });
     const bays = 8;
     for (let i = 0; i <= bays; i++) {
       const bz = z1 + i * gl / bays;
-      box(0.14, gh, 0.10, 22.4, yF + gh / 2, bz, M.frameDark, g, { cast: false });
+      box(0.14, gh, 0.10, 22.35, yF + gh / 2, bz, M.frameDark, g, { cast: false });
     }
-    // cửa kính đi vào (ô thứ 4 từ đầu z nhỏ) + tay nắm
-    const dz1 = z1 + 4 * gl / bays, dz2 = z1 + 5 * gl / bays;
-    box(0.18, 0.14, dz2 - dz1, 22.41, yF + gh - 0.45, (dz1 + dz2) / 2, M.frameDark, g, { cast: false });
-    box(0.05, 0.36, 0.05, 22.30, yF + 1.05, dz2 - 0.12, I.chrome, g, { cast: false });
-    // 2–3 ghế + bàn nhỏ trong phòng
+    // bàn nhỏ + 2 ghế
     addSmallTable(g, 24.15, 11.5, yF, 0.62, 1.15, 0);
     addCryChair(g, 23.55, 10.7, yF, Math.PI / 2);
     addCryChair(g, 23.55, 12.3, yF, Math.PI / 2);
-    addCryChair(g, 24.65, 11.5, yF, -Math.PI / 2);
+    // tấm tiêu âm khung gỗ, mặt nỉ xám than trên tường trong
+    const felt = new THREE.MeshStandardMaterial({ color: 0x3d444b, roughness: 0.96 });
+    box(0.04, 1.85, 2.15, 25.14, 10.55, 9.25, felt, g, { cast: false });
+    box(0.06, 0.10, 2.25, 25.12, 11.50, 9.25, I.woodDark, g, { cast: false });
+    box(0.06, 0.10, 2.25, 25.12, 9.60, 9.25, I.woodDark, g, { cast: false });
+    box(0.06, 1.95, 0.10, 25.12, 10.55, 8.17, I.woodDark, g, { cast: false });
+    box(0.06, 1.95, 0.10, 25.12, 10.55, 10.33, I.woodDark, g, { cast: false });
   }
 }
 
@@ -1947,9 +2020,9 @@ function addInteriorLight(x, y, z, color, intensity, dist) {
 addInteriorLight(24.95, 12.6, 17.8, 0xf4f1ea, 75, 18);      // sảnh tầng 3 (khung mới)
 addInteriorLight(35.8, 12.4, 20.0, 0xffe7c4, 130, 30);      // Hall of Hope
 addInteriorLight(35.8, 12.4, 16.0, 0xffe7c4, 90, 28);
-addInteriorLight(16.0, 13.0, 10.5, 0xfff0dc, 140, 30);      // Agape Sanctuary (trước)
-addInteriorLight(16.0, 13.0, 17.0, 0xfff0dc, 150, 32);      // Agape Sanctuary (giữa)
-addInteriorLight(16.0, 12.6, 24.0, 0xffffff, 110, 26);      // Agape gần sân khấu
+addInteriorLight(9.5, 13.0, 12.0, 0xfff0dc, 140, 30);       // Agape Sanctuary (gần sân khấu trái - bắc)
+addInteriorLight(9.5, 13.0, 22.0, 0xfff0dc, 140, 30);       // Agape Sanctuary (gần sân khấu trái - nam)
+addInteriorLight(16.5, 12.8, 17.5, 0xfff0dc, 150, 32);      // Agape Sanctuary (giữa các hàng ghế)
 addInteriorLight(30.5, 17.4, 21.0, 0xfff3df, 135, 30);      // Faith Sanctuary
 addInteriorLight(30.5, 17.4, 15.5, 0xfff3df, 90, 26);
 addInteriorLight(43.0, 11.5, 18.6, 0x2a7dff, 22, 8);        // hắt xanh thánh giá Hall of Hope
@@ -1986,7 +2059,7 @@ const PRESETS = {
   cross:  { p: [48, 14, -25], t: [40.5, 12, 6] },
   aerial: { p: [50, 56, -34], t: [22, 8, 13] },
   rear:   { p: [8, 16, 62], t: [22, 9, 22] },
-  agape:  { p: [14, 11.5, 7.0], t: [14, 10.8, 22.8] },
+  agape:  { p: [20.5, 11.4, 17.0], t: [6.0, 10.8, 17.5] },
   hoh:    { p: [30, 11.4, 13.6], t: [37, 10.6, 24.2] }
 };
 
