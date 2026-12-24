@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>QBC 3D — Queenstown Baptist Church</title>
+<link rel="icon" href="data:,">
 <style>
   html,body{margin:0;height:100%;overflow:hidden;background:#a9c4e4;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;}
   canvas{display:block;}
@@ -807,7 +808,7 @@ boxAt(8, 30, S.LETTER_Y[0], S.LETTER_Y[1], 5.8, 10.15, M.white, exterior);
 texPlane(texLettering, 19.4, 0.80, 19, 8.46, 5.745, exterior, { ry: Math.PI, transparent: true, depthWrite: false });
 
 // chữ Hán xếp dọc trên mảng tường xám góc trái (đỉnh cao hơn chữ Anh, đáy ngang dải diềm trắng)
-texPlane(texChinese, 0.88, 4.40, 7.02, 10.82, 11.80, exterior, { ry: Math.PI, transparent: true, depthWrite: false });
+texPlane(texChinese, 1.00, 5.00, 9.0, 11.0, 5.70, exterior, { ry: Math.PI, transparent: true, depthWrite: false });
 
 // Khối hộp kính L3 nhô ra trước: x ∈ [10,28], z ∈ [6,16], y ∈ [8.9,15.2]
 boxAt(10, 28, 8.9, 15.2, 6.0, 16.0, M.glass, exterior, { recv: false });
@@ -1385,13 +1386,17 @@ function addRoundDownlights(parent, pts, y, r, mat) {
   }
 }
 
+// Các bề mặt trần: chỉ hiện khi xem trong nhà / ngoại thất, ẩn khi cắt mái hoặc chọn tầng để thấy nội thất
+const planHide = [];
+function hideInPlan(mesh) { mesh.userData.planHide = true; planHide.push(mesh); return mesh; }
+
 /* ---------- F1. SẢNH / LỐI VÀO TẦNG 3 (x 20..37, z 6..11) ---------- */
 {
   const g = floorGroups[3], baseY = 8.74, floorY = 8.80, ceilY = 15.12;
   // sàn gạch bóng xám sáng (kim loại thấp, phản chiếu)
   boxAt(20.1, 36.95, floorY - 0.03, floorY, 6.15, 11.0, I.tileFloor, g, { cast: false });
   // trần phẳng trắng
-  boxAt(20.1, 36.95, ceilY, ceilY + 0.08, 6.15, 11.0, I.ceilWhite, g, { cast: false });
+  hideInPlan(boxAt(20.1, 36.95, ceilY, ceilY + 0.08, 6.15, 11.0, I.ceilWhite, g, { cast: false }));
   // tường sau (tiếp giáp phòng nhóm) trắng kem
   boxAt(20.1, 36.95, baseY, ceilY, 10.94, 11.04, I.whiteWall, g, { cast: false });
   // tường trái ốp panel gỗ nâu sáng + đoạn cong ôm vào góc
@@ -1471,7 +1476,7 @@ function addRoundDownlights(parent, pts, y, r, mat) {
   for (const px of [22.8, 26.2, 33.8, 35.4]) boxAt(px - 0.24, px + 0.24, baseY, ceilY, 16.16, 16.34, I.brick, g, { cast: false });
   for (const pz of [17.4, 22.0, 24.3]) boxAt(20.20, 20.40, baseY, ceilY, pz - 0.26, pz + 0.26, I.brick, g, { cast: false });
   // trần kỹ thuật sơn đen
-  boxAt(20.15, 36.85, ceilY, ceilY + 0.10, 16.1, 26.0, I.ceilingBlack, g, { cast: false });
+  hideInPlan(boxAt(20.15, 36.85, ceilY, ceilY + 0.10, 16.1, 26.0, I.ceilingBlack, g, { cast: false }));
   // ống gió lộ trần
   for (const dz of [17.2, 21.6, 24.8]) {
     const duct = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.34, 16.4, 14), I.duct);
@@ -1579,7 +1584,7 @@ function addRoundDownlights(parent, pts, y, r, mat) {
   boxAt(8.6, 19.5, floorY, st1, 20.05, 20.45, I.woodLight, g, { cast: false });
 
   // trần thạch cao trắng giật cấp uốn cong (ExtrudeGeometry + Shape cong)
-  boxAt(8.10, 19.90, ceilY, ceilY + 0.08, 6.15, 22.95, I.ceilWhite, g, { cast: false });
+  hideInPlan(boxAt(8.10, 19.90, ceilY, ceilY + 0.08, 6.15, 22.95, I.ceilWhite, g, { cast: false }));
   {
     const mkSoffit = (xIn, xOut, bulge, flip) => {
       const s = new THREE.Shape();
@@ -1589,7 +1594,7 @@ function addRoundDownlights(parent, pts, y, r, mat) {
       const eg = new THREE.ExtrudeGeometry(s, { depth: 0.22, bevelEnabled: false, curveSegments: 28 });
       const m = new THREE.Mesh(eg, I.ceilWhite);
       m.rotation.x = Math.PI / 2; m.position.y = ceilY - 0.34;
-      m.castShadow = false; m.receiveShadow = false; g.add(m);
+      m.castShadow = false; m.receiveShadow = false; g.add(m); hideInPlan(m);
       return m;
     };
     mkSoffit(12.9, 8.3, 1.9, false);
@@ -1600,8 +1605,8 @@ function addRoundDownlights(parent, pts, y, r, mat) {
       const xxL = 12.9 - 2 * t * (1 - t) * 0.95;
       const xxR = 15.1 + 2 * t * (1 - t) * 0.95;
       if (k % 2 === 0) {
-        box(0.12, 0.05, 0.72, xxL, ceilY - 0.35, zz, I.emitWhite, g, { cast: false, recv: false });
-        box(0.12, 0.05, 0.72, xxR, ceilY - 0.35, zz, I.emitWhite, g, { cast: false, recv: false });
+        hideInPlan(box(0.12, 0.05, 0.72, xxL, ceilY - 0.35, zz, I.emitWhite, g, { cast: false, recv: false }));
+        hideInPlan(box(0.12, 0.05, 0.72, xxR, ceilY - 0.35, zz, I.emitWhite, g, { cast: false, recv: false }));
       }
     }
   }
@@ -1706,9 +1711,9 @@ function addRoundDownlights(parent, pts, y, r, mat) {
     boxAt(20.4 + i * 0.12, 36.6 - i * 0.12, floorY, stTop - (i + 1) * 0.18, 22.20 - (3 - i) * 0.30, 22.20 - (2 - i) * 0.30 + 0.30, I.woodLight, g, { cast: false });
   }
   // trần phẳng trắng/be giật cấp nhẹ + 3 dải LED thẳng dài chạy ngang
-  boxAt(20.15, 36.85, ceilY, ceilY + 0.08, 12.05, 29.4, I.ceilWhite, g, { cast: false });
-  boxAt(23.5, 33.5, ceilY - 0.14, ceilY, 14.0, 21.0, I.creamWall, g, { cast: false });
-  for (const lz of [14.6, 17.8, 20.8]) box(15.2, 0.06, 0.16, 28.5, ceilY - 0.05, lz, I.emitWhite, g, { cast: false, recv: false });
+  hideInPlan(boxAt(20.15, 36.85, ceilY, ceilY + 0.08, 12.05, 29.4, I.ceilWhite, g, { cast: false }));
+  hideInPlan(boxAt(23.5, 33.5, ceilY - 0.14, ceilY, 14.0, 21.0, I.creamWall, g, { cast: false }));
+  for (const lz of [14.6, 17.8, 20.8]) hideInPlan(box(15.2, 0.06, 0.16, 28.5, ceilY - 0.05, lz, I.emitWhite, g, { cast: false, recv: false }));
   // giàn truss kim loại treo đèn sân khấu đen
   for (const ty of [17.75, 18.05]) {
     const bar = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 13.0, 8), I.chrome);
@@ -1865,6 +1870,9 @@ function applyVisibility() {
   for (const L of labelSprites) {
     L.sprite.visible = show && (!floorMode || L.floor === state.floor);
   }
+  // ẩn trần khi cắt mái / xem từng tầng để thấy rõ nội thất
+  const planMode = state.cut || floorMode;
+  for (const m of planHide) m.visible = !planMode;
 }
 
 let flight = null;
