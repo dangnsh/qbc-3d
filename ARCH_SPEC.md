@@ -90,7 +90,14 @@ Quy đổi: **x = 0,6567·u ; z = 6 + 0,75·(32 − v)** (plate 44 m × 24 m).
 
 - **Agape 17,3 × 23,25 m ≈ 402 m²**; **Hall of Hope 16,4 × 12,4 m ≈ 203 m²** → tỷ lệ **≈ 2,0×** (đo trực tiếp trên bản đồ: 2,08–2,3×). Agape chiếm nửa trái & nhô ra trước; Hall of Hope là khối giữa–phải (không sát mép sau: sau nó là 03-04/03-05 + STAIR).
 - **LIFTS không nằm ở tầng 3** (bản đồ không có biểu tượng thang máy trên mặt bằng tầng 3 — chỉ còn lại hành lang); giữ LIFTS ở lõi trái (x 0..7, z 8..14) như lối thông tầng.
-- **L4 — theo cùng mạch**: **FAITH SANCTUARY** x ∈ [24, 44], z ∈ [12, 30]; **OPEN COURTYARD** x ∈ [0, 24], z ∈ [10, 30] (lộ thiên); **ROOF TERRACE** x ∈ [0, 24], z ∈ [6, 10]; CRADLE ROOM + 04-01 ở dải x 24..44, z ∈ [6, 12]. (L4 sẽ được đo lại theo cùng phương pháp ở bước sau.)
+- **L4 — ĐO LẠI từ ảnh làm phẳng `refs/f4_rect_grid2.png`** (u 0..65, v 0..41; x = 0,682·u ; z = 30 − 0,79·v):
+  - **FAITH SANCTUARY** x 14,3..44,0, z 5,9..24,9 (43,5 × 24 đơn vị → 29,7 × 19 m = 564 m² — rộng hơn Hall of Hope 3F)
+  - **OPEN COURTYARD** x 0..14,3, z 6,3..26,1 (lộ thiên)
+  - **ROOF TERRACE** x 5,8..27,6, z −2,4..−0,4 (lộ thiên, dải mỏng nhô hẳn ra trước, trên khối kính tầng 3) + **SẢNH TRƯỚC** x 5,8..27,6, z −0,4..5,9; **THANG MÁY** x 0..5,8, z 0..4,7
+  - **CRADLE ROOM** x 17,4..28,0, **04-01** x 28,3..36,5 (cả hai z 28,4..30)
+  - WC ×3 sau-trái x 3,75..13,0 z 26,1..30 ; WC sau-phải x 41,3..44 z 25,3..26,8
+  - STAIR: sau-trái 0..3,75 × 24,5..30 ; trước-trái 0..3,75 × 4,7..9,9 ; sau-phải 36,8..41,3 × 25,3..26,8 ; trước-phải 36,8..44 × 3,2..5,9
+  - Hành lang sau x 13..40,6 z 28,4..30 ; lối nối sau-trái x 13..17,4 z 24,9..28,4
 - **Chế độ xem mặt bằng (chọn 1 tầng / "Cắt mái + vỏ ngoài")**: PHẢI ẩn toàn bộ trần (trần đen Hall of Hope, trần cong Agape, trần L4, trần sảnh) để nhìn thấy nội thất bên trong.
 - **Preset**: phải có cả `Nhập Agape Sanctuary` và `Nhập Hall of Hope` (hiện thiếu nút Hall of Hope).
 - Cao độ tầng: L1 y ∈ [0, 4.6]; L2 [4.6, 8.6]; L3 [8.6, 15.2] (hội trường cao); L4 [15.2, 19.4]; diềm chữ trắng (bản sàn dưới khối kính) y ∈ [8.0, 8.9]; diềm đỉnh khối kính (cong góc trái) y ∈ [15.2, 15.8]; đỉnh tường thánh giá 20.6 m (cao hơn parapet khối xám 19.4).
@@ -151,8 +158,16 @@ Nguồn: `refs/int_p01..p06*.jpeg` (6 ảnh: lối vào tầng 3, Hall of Hope, 
 - **1 thánh giá gỗ nâu lớn chính giữa** mảng tường xám, **đèn LED hắt sáng trắng viền sau**, cao gấp ~1,5–2 lần người.
 - **Sân khấu**: bục gỗ sáng rộng toàn chiều ngang, cao **~60–80 cm (3–4 bậc)**; **2 vùng chiếu lớn đối xứng** trái & phải kẹp thánh giá (2 máy chiếu); 2 loa kiểm âm sàn; 3 giá nhạc; hàng rào trụ inox dây đỏ.
 - **Góc trái sân khấu**: **grand piano đen + keyboard** trên chân X, **buồng kính/mica đựng bộ trống (vỏ đỏ)**.
-- **Ghế**: **ghế băng gỗ dài (pews)** màu nâu gỗ ấm, 2 dãy lớn hai bên lối đi giữa, **~8–10 hàng mỗi bên**, sau lưng mỗi băng dán nhãn 3 mã QR trắng–xanh dương.
-- **Cửa**: **5 cửa trắng khung đen dọc tường trái** (cửa đầu có bảng mờ `04-01`; cửa thứ 3 có đèn xanh dương sáng).
+- **Ghế**: **ghế băng gỗ dài (pews)** màu nâu gỗ ấm, **2 khối lớn hai bên 1 lối đi giữa** (mỗi khối ghép 2 băng đơn đầu sát nhau ⇒ **4 băng/hàng ngang**), **10 hàng mỗi bên** (ảnh hiện trường 24/12/2026 — sửa lại từ ước lượng 8–10 cũ), sau lưng mỗi băng dán tem 3 mã QR + lỗ cắm ly Tiệc Thánh.
+- **Bàn**: **bàn Tiệc Thánh gỗ nâu** ở giữa trước sân khấu (dưới sàn chính, sát đầu khối ghế trái), trên có lẵng hoa tươi trắng–hồng; **bàn nhỏ góc phải sân khấu** (dưới màn chiếu phải) khăn trắng + khăn nâu hình thoi, **cụm 5 cây nến Mùa Vọng** + hoa đỏ.
+- **Sân khấu (bổ sung theo ảnh)**: **không có bục giảng gỗ cố định** — diễn giả đứng sau **giá nhạc/bục đứng mảnh màu đen** giữa sân khấu (có 1 giá nhạc đen thứ hai bên phải). Mép trước sân khấu căng dây đèn + hoa trang trí trên trụ inox. Trần: **2 dải đèn LED ngang song song + 1 máng đèn hắt rộng phía sau**; giàn truss có **4 spotlight đen**; 3 đèn tường viền vòng nguyệt quế Giáng Sinh ở tường phải (tường phải ốp tấm tiêu âm be).
+- **Cửa**: **5 cửa trắng khung đen dọc tường trái** (cửa đầu có bảng mờ `04-01`; cửa thứ 3 có đèn xanh dương sáng) + **1 cửa thoát hiểm có biển EXIT xanh** ở góc trước bên phải.
+- **2 màn chiếu đối xứng** hiển thị **cùng 1 slide** hai thứ tiếng (ví dụ: `Bình an Cho Thế Nhân / Peace to Mankind`, `Lu-ca 2:10-14 / Luke 2:10-14`).
+
+### F4b. Phòng phụ huynh + em bé (crying / parents room) — theo anh Đăng cung cấp 24/12/2026
+- **Tầng 4 (Faith Sanctuary)**: ở **cuối bên TRÁI hội trường** có **phòng cho phụ huynh + em bé nhỏ**, **vách kính nhìn xuyên ra hội trường nhưng CÁCH ÂM (không ồn)** → trong mô hình đặt nó tại `CRADLE ROOM` tầng 4 (x 17,4–28,0, z 28,4–30) — vách hướng vào hội trường là vách kính, có ghi chú cách âm.
+- **Tầng 3 (Agape Sanctuary)**: cũng có **phòng tương tự ở cuối phòng** → dựng tại `CRADLE ROOM` tầng 3 (x 22,7–25,3, z 7,1–15,75) với vách kính hướng vào hội trường Agape.
+- Vật liệu: vách kính 2 lớp (khung tối), cửa kính; nội thất tối thiểu: 2–3 ghế + bàn nhỏ, màn/chắn tiêu âm.
 
 ### F5. Ghi chú chung cho mô hình 3D
 - Ba hội trường **không cùng kiểu hoàn thiện nội thất** (Hall of Hope: gạch đỏ + trần đen lộ ống gió; Agape: trắng + trần thạch cao cong; Faith: panel kem + trần phẳng LED + pews).

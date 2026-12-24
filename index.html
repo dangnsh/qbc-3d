@@ -219,7 +219,7 @@ const M = {
   grayMid:   new THREE.MeshStandardMaterial({ color: 0x566068, roughness: 0.9 }),
   white:     new THREE.MeshStandardMaterial({ color: C.white, roughness: 0.88 }),
   colWhite:  new THREE.MeshStandardMaterial({ color: C.colWhite, roughness: 0.85 }),
-  glass:     new THREE.MeshStandardMaterial({ color: C.glass, roughness: 0.16, metalness: 0.78 }),
+  glass:     new THREE.MeshStandardMaterial({ color: 0x3b4650, roughness: 0.18, metalness: 0.5, emissive: 0x0a0f14 }),
   frameDark: new THREE.MeshStandardMaterial({ color: C.frame, roughness: 0.55, metalness: 0.45 }),
   frameLight:new THREE.MeshStandardMaterial({ color: 0xd0d4d6, roughness: 0.5, metalness: 0.35 }),
   red:       new THREE.MeshStandardMaterial({ color: C.red, roughness: 0.75 }),
@@ -666,6 +666,7 @@ texPlane(texArrow, 1.25, 2.6, 9.5, -0.132, -3.5, street, { rx: Math.PI / 2, tran
    ========================================================================= */
 function buildTree() {
   const t = new THREE.Group(); t.name = 'big_tree'; street.add(t);
+  t.position.x = 1.4;   // dịch cụm cây lớn sang phải 1.4 m để không che chữ Hán
   const tx = S.TREE.x, tz = S.TREE.z;
   const base = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.72, 1.4, 12), M.trunk);
   base.position.set(tx, 0.55, tz); base.castShadow = true; base.receiveShadow = true; t.add(base);
@@ -691,10 +692,11 @@ function buildTree() {
     [5.6, 8.5, 2.0, 1.4, 0], [0.4, 8.1, 1.4, 2.0, 1], [2.5, 6.2, -2.2, 1.9, 0],
     [-2.2, 6.9, 0.8, 2.0, 1]
   ];
+  const canopyK = 0.72;   // giảm bán kính tán để không che ký tự cuối 會
   for (const [dx, y, dz, r, alt] of blobs) {
     const s = new THREE.Mesh(new THREE.IcosahedronGeometry(r, 1), alt ? M.leaf2 : M.bigTreeLeaf);
     s.position.set(tx + dx, y, tz + dz);
-    s.scale.set(1.05, 0.82, 1.0);
+    s.scale.set(1.05 * canopyK, 0.82 * canopyK, 1.0 * canopyK);
     s.castShadow = true; s.receiveShadow = true;
     t.add(s);
   }
@@ -1006,20 +1008,24 @@ addRoom(3, 'LOBBY', 22.3, 15.75, 27.6, 19.9, RC.core, { noPad: true, noWalls: tr
 addRoom(3, 'HÀNH LANG SAU', 23.0, 24.4, 36.8, 26.25, RC.core, { noWalls: true, opacity: 0.55, padOffset: -0.03 });
 addRoom(3, 'HÀNH LANG TRƯỚC', 25.3, 6.75, 38.4, 8.6, RC.core, { noWalls: true, opacity: 0.55, padOffset: -0.03 });
 
-/* ---------- TẦNG 4: OPEN COURTYARD (trái, lộ thiên) + FAITH SANCTUARY (phải) ---------- */
-addRoom(4, 'LIFTS', 0, 8, 7, 14, RC.core);
-addRoom(4, 'STAIR ACCESS', 0, 14, 7, 20, RC.core);
-addRoom(4, 'STAIR ACCESS', 0, 24, 7, 30, RC.core);
-addRoom(4, 'STAIR ACCESS', 37, 8, 44, 14, RC.core);
-addRoom(4, 'STAIR ACCESS', 39, 24, 44, 30, RC.core);
-addRoom(4, 'WC', 37, 14, 40, 20, RC.wc);
-addRoom(4, 'WC', 40, 14, 44, 20, RC.wc);
-addRoom(4, 'WC', 37, 24, 39, 30, RC.wc);
-addRoom(4, 'ROOF TERRACE', 8, 6, 24, 10, RC.terrace);
-addRoom(4, 'OPEN COURTYARD', 8, 10, 24, 30, RC.courtyard, { opacity: 0.66 });
-addRoom(4, 'CRADLE ROOM', 24, 6, 30.5, 12, RC.nursery);
-addRoom(4, '04-01', 30.5, 6, 37, 12, RC.classA);
-addRoom(4, 'FAITH SANCTUARY', 24, 12, 37, 30, RC.sanctuary, { noPad: true, noWalls: true });
+/* ---------- TẦNG 4: BỐ CỤC ĐO LẠI THEO BẢN ĐỒ LÀM PHẲNG f4 ---------- */
+addRoom(4, 'FAITH SANCTUARY', 14.3, 5.9, 44.0, 24.9, RC.sanctuary, { noPad: true, noWalls: true });
+addRoom(4, 'OPEN COURTYARD', 0.0, 6.3, 14.3, 26.1, RC.courtyard, { opacity: 0.66 });
+addRoom(4, 'ROOF TERRACE', 5.8, -2.4, 27.6, -0.4, RC.terrace);
+addRoom(4, 'SẢNH TRƯỚC', 5.8, -0.4, 27.6, 5.9, RC.core, { noWalls: true, opacity: 0.55 });
+addRoom(4, 'THANG MÁY (LIFT)', 0.0, 0.0, 5.8, 4.7, RC.core);
+addRoom(4, 'CRADLE ROOM', 17.4, 28.4, 28.0, 30.0, RC.nursery);
+addRoom(4, '04-01', 28.3, 28.4, 36.5, 30.0, RC.classA);
+addRoom(4, 'WC', 3.75, 26.1, 6.8333, 30.0, RC.wc);
+addRoom(4, 'WC', 6.8333, 26.1, 9.9167, 30.0, RC.wc);
+addRoom(4, 'WC', 9.9167, 26.1, 13.0, 30.0, RC.wc);
+addRoom(4, 'WC', 41.3, 25.3, 44.0, 26.8, RC.wc);
+addRoom(4, 'STAIR ACCESS', 0.0, 24.5, 3.75, 30.0, RC.core);
+addRoom(4, 'STAIR ACCESS', 0.0, 4.7, 3.75, 9.9, RC.core);
+addRoom(4, 'STAIR ACCESS', 36.8, 25.3, 41.3, 26.8, RC.core);
+addRoom(4, 'STAIR ACCESS', 36.8, 3.2, 44.0, 5.9, RC.core);
+addRoom(4, 'HÀNH LANG SAU', 13.0, 28.4, 40.6, 30.0, RC.core, { noWalls: true, opacity: 0.55, padOffset: -0.03 });
+addRoom(4, 'LỐI NỐI SAU-TRÁI', 13.0, 24.9, 17.4, 28.4, RC.core, { noWalls: true, opacity: 0.55 });
 
 /* =========================================================================
    NỘI THẤT THẬT THEO ARCH_SPEC §F (F1–F4) — 3 kiểu hoàn thiện khác nhau
@@ -1481,7 +1487,8 @@ function hideInPlan(mesh) { mesh.userData.planHide = true; planHide.push(mesh); 
   for (const pz of [17.0, 23.4, 25.8]) boxAt(24.20, 24.40, baseY, ceilY, pz - 0.26, pz + 0.26, I.brick, g, { cast: false });
   // trần kỹ thuật sơn đen
   hideInPlan(boxAt(24.15, 36.85, ceilY, ceilY + 0.10, 15.1, 27.0, I.ceilingBlack, g, { cast: false }));
-  // ống gió lộ trần
+  // ống gió lộ trần + miệng gió + đèn thả chụp vòm (ẩn cùng trần khi xem mặt bằng/chọn tầng)
+  const f2CeilHideStart = g.children.length;
   for (const dz of [16.8, 21.0, 25.0]) {
     const duct = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.34, 12.5, 14), I.duct);
     duct.rotation.z = Math.PI / 2; duct.position.set(30.5, ceilY - 0.52, dz); duct.castShadow = false; g.add(duct);
@@ -1504,6 +1511,7 @@ function hideInPlan(mesh) { mesh.userData.planHide = true; planHide.push(mesh); 
   const lampX = [25.0, 27.1, 29.3, 31.5, 33.6, 35.5];
   for (let i = 0; i < lampX.length; i++) for (const lz of [17.2, 21.0]) addDomeLamp(g, lampX[i], 13.55, lz, ceilY);
   addDomeLamp(g, 30.8, 13.55, 24.9, ceilY); addDomeLamp(g, 33.6, 13.55, 24.9, ceilY);
+  for (let i = f2CeilHideStart; i < g.children.length; i++) hideInPlan(g.children[i]);
   // 2 cụm loa treo + 1 máy chiếu trắng
   addSpeakerHang(g, 25.0, 13.3, 16.1, I.blackMetal, 2, 0.52);
   addSpeakerHang(g, 33.8, 13.3, 25.3, I.blackMetal, 2, 0.52);
@@ -1700,9 +1708,15 @@ function hideInPlan(mesh) { mesh.userData.planHide = true; planHide.push(mesh); 
   bl.position.set(23.76, floorY + 2.48, 28.8); g.add(bl);
 }
 
-/* ---------- F4. FAITH SANCTUARY — TẦNG 4 (x 24..37, z 12..30) ---------- */
+/* ---------- F4. FAITH SANCTUARY — TẦNG 4 (khung mới x 14.3..44.0, z 5.9..24.9) ---------- */
 {
-  const g = floorGroups[4], baseY = 15.34, floorY = 15.40, ceilY = 19.30;
+  const root = floorGroups[4], baseY = 15.34, floorY = 15.40, ceilY = 19.30;
+  const gF = new THREE.Group();
+  gF.name = 'F4_FaithSanctuary_scaled';
+  gF.position.set(-40.54, 0, -6.77);
+  gF.scale.set(2.285, 1, 1.0556);
+  root.add(gF);
+  const g = gF;
   // tường bên ốp panel kem/be
   boxAt(24.10, 24.22, baseY, ceilY, 12.05, 29.4, I.creamWall, g, { cast: false });
   boxAt(36.78, 36.90, baseY, ceilY, 12.05, 29.4, I.creamWall, g, { cast: false });
