@@ -991,16 +991,16 @@ addRoom(3, 'STAIR ACCESS', 39, 24, 44, 30, RC.core);
 addRoom(3, 'WC', 37, 14, 40, 20, RC.wc);
 addRoom(3, 'WC', 40, 14, 44, 20, RC.wc);
 addRoom(3, 'WC', 37, 24, 39, 30, RC.wc);
-addRoom(3, 'AGAPE SANCTUARY', 8, 6, 20, 23, RC.sanctuary, { noPad: true, noWalls: true });
-addRoom(3, '03-02', 8, 23, 20, 30, RC.classA);
-addRoom(3, 'NURSING ROOM', 20, 11, 26, 16, RC.blue);
-addRoom(3, 'CRADLE ROOM', 26, 11, 32, 16, RC.nursery);
-addRoom(3, 'JAM ROOM', 32, 11, 37, 16, RC.pantry);
-addRoom(3, 'HALL OF HOPE', 20, 16, 37, 26, RC.hall2, { noPad: true, noWalls: true });
-addRoom(3, '03-01', 20, 26, 26, 30, RC.classB);
-addRoom(3, '03-04', 26, 26, 32, 30, RC.classA);
-addRoom(3, '03-05', 32, 26, 37, 30, RC.classB);
-addLabel('LOBBY', 28.2, 10.0, 8.5, 3, '#c8a15a');
+addRoom(3, 'AGAPE SANCTUARY', 8, 6, 24, 30, RC.sanctuary, { noPad: true, noWalls: true });
+addRoom(3, 'HALL OF HOPE', 24, 15, 37, 27, RC.hall2, { noPad: true, noWalls: true });
+addRoom(3, 'NURSING ROOM', 24, 9, 27.2, 15, RC.blue);
+addRoom(3, 'CRADLE ROOM', 27.2, 9, 30.4, 15, RC.nursery);
+addRoom(3, '03-04', 30.4, 9, 33.7, 15, RC.classA);
+addRoom(3, '03-05', 33.7, 9, 37, 15, RC.classB);
+addRoom(3, '03-01', 24, 27, 28.3, 30, RC.classB);
+addRoom(3, '03-02', 28.3, 27, 32.6, 30, RC.classA);
+addRoom(3, 'JAM ROOM', 32.6, 27, 37, 30, RC.pantry);
+addLabel('LOBBY', 30.5, 10.0, 7.5, 3, '#c8a15a');
 
 /* ---------- TẦNG 4: OPEN COURTYARD (trái, lộ thiên) + FAITH SANCTUARY (phải) ---------- */
 addRoom(4, 'LIFTS', 0, 8, 7, 14, RC.core);
@@ -1011,12 +1011,11 @@ addRoom(4, 'STAIR ACCESS', 39, 24, 44, 30, RC.core);
 addRoom(4, 'WC', 37, 14, 40, 20, RC.wc);
 addRoom(4, 'WC', 40, 14, 44, 20, RC.wc);
 addRoom(4, 'WC', 37, 24, 39, 30, RC.wc);
-addRoom(4, 'ROOF TERRACE', 8, 6, 20, 10, RC.terrace);
-addRoom(4, 'OPEN COURTYARD', 8, 10, 20, 24, RC.courtyard, { opacity: 0.66 });
-addRoom(4, 'CRADLE ROOM', 8, 24, 20, 30, RC.nursery);
-addRoom(4, 'CRADLE ROOM', 20, 8, 26, 12, RC.nursery);
-addRoom(4, '04-01', 26, 8, 37, 12, RC.classA);
-addRoom(4, 'FAITH SANCTUARY', 20, 12, 37, 30, RC.sanctuary, { noPad: true, noWalls: true });
+addRoom(4, 'ROOF TERRACE', 8, 6, 24, 10, RC.terrace);
+addRoom(4, 'OPEN COURTYARD', 8, 10, 24, 30, RC.courtyard, { opacity: 0.66 });
+addRoom(4, 'CRADLE ROOM', 24, 6, 30.5, 12, RC.nursery);
+addRoom(4, '04-01', 30.5, 6, 37, 12, RC.classA);
+addRoom(4, 'FAITH SANCTUARY', 24, 12, 37, 30, RC.sanctuary, { noPad: true, noWalls: true });
 
 /* =========================================================================
    NỘI THẤT THẬT THEO ARCH_SPEC §F (F1–F4) — 3 kiểu hoàn thiện khác nhau
@@ -1390,59 +1389,59 @@ function addRoundDownlights(parent, pts, y, r, mat) {
 const planHide = [];
 function hideInPlan(mesh) { mesh.userData.planHide = true; planHide.push(mesh); return mesh; }
 
-/* ---------- F1. SẢNH / LỐI VÀO TẦNG 3 (x 20..37, z 6..11) ---------- */
+/* ---------- F1. SẢNH / LỐI VÀO TẦNG 3 (x 24..37, z 6..9) ---------- */
 {
   const g = floorGroups[3], baseY = 8.74, floorY = 8.80, ceilY = 15.12;
   // sàn gạch bóng xám sáng (kim loại thấp, phản chiếu)
-  boxAt(20.1, 36.95, floorY - 0.03, floorY, 6.15, 11.0, I.tileFloor, g, { cast: false });
+  boxAt(24.1, 36.95, floorY - 0.03, floorY, 6.15, 8.96, I.tileFloor, g, { cast: false });
   // trần phẳng trắng
-  hideInPlan(boxAt(20.1, 36.95, ceilY, ceilY + 0.08, 6.15, 11.0, I.ceilWhite, g, { cast: false }));
+  hideInPlan(boxAt(24.1, 36.95, ceilY, ceilY + 0.08, 6.15, 8.96, I.ceilWhite, g, { cast: false }));
   // tường sau (tiếp giáp phòng nhóm) trắng kem
-  boxAt(20.1, 36.95, baseY, ceilY, 10.94, 11.04, I.whiteWall, g, { cast: false });
+  boxAt(24.1, 36.95, baseY, ceilY, 8.90, 9.0, I.whiteWall, g, { cast: false });
   // tường trái ốp panel gỗ nâu sáng + đoạn cong ôm vào góc
-  boxAt(20.08, 20.2, baseY, ceilY, 8.5, 10.98, I.woodPanel, g, { cast: false });
+  boxAt(24.08, 24.20, baseY, ceilY, 6.9, 8.94, I.woodPanel, g, { cast: false });
   {
-    const cw = new THREE.Mesh(new THREE.CylinderGeometry(2.2, 2.2, ceilY - baseY, 28, 1, true, -Math.PI, Math.PI / 2), I.woodPanel);
-    cw.position.set(22.3, (baseY + ceilY) / 2, 8.5); cw.castShadow = false; cw.receiveShadow = true; g.add(cw);
+    const cw = new THREE.Mesh(new THREE.CylinderGeometry(1.45, 1.45, ceilY - baseY, 28, 1, true, -Math.PI, Math.PI / 2), I.woodPanel);
+    cw.position.set(25.55, (baseY + ceilY) / 2, 7.75); cw.castShadow = false; cw.receiveShadow = true; g.add(cw);
     // vân ngang nhấn trên panel gỗ
-    for (let y = 9.5; y < ceilY; y += 1.1) boxAt(20.06, 20.24, y, y + 0.04, 8.55, 10.95, I.woodDark, g, { cast: false });
+    for (let y = 9.5; y < ceilY; y += 1.1) boxAt(24.06, 24.24, y, y + 0.04, 6.95, 8.9, I.woodDark, g, { cast: false });
   }
   // vách kính khung đen sát sàn–trần mặt trước (z=6.15) và mặt phải (x=36.9)
   {
-    const gl = new THREE.Mesh(new THREE.BoxGeometry(16.7, ceilY - floorY - 0.1, 0.04), M.glassLite);
-    gl.position.set(28.55, (floorY + ceilY) / 2, 6.22); gl.castShadow = false; gl.receiveShadow = false; g.add(gl);
-    for (let x = 20.2; x <= 36.95; x += 1.67) box(0.10, ceilY - floorY, 0.12, x, (floorY + ceilY) / 2, 6.20, M.frameDark, g, { cast: false });
-    box(16.8, 0.12, 0.12, 28.55, floorY + 0.05, 6.20, M.frameDark, g, { cast: false });
-    box(16.8, 0.12, 0.12, 28.55, ceilY - 0.05, 6.20, M.frameDark, g, { cast: false });
-    box(16.8, 0.10, 0.12, 28.55, 11.2, 6.20, M.frameDark, g, { cast: false });
-    const gl2 = new THREE.Mesh(new THREE.BoxGeometry(0.04, ceilY - floorY - 0.1, 4.7), M.glassLite);
-    gl2.position.set(36.90, (floorY + ceilY) / 2, 8.55); gl2.castShadow = false; gl2.receiveShadow = false; g.add(gl2);
-    for (let z = 6.3; z <= 10.9; z += 1.55) box(0.12, ceilY - floorY, 0.10, 36.90, (floorY + ceilY) / 2, z, M.frameDark, g, { cast: false });
-    box(0.12, ceilY - floorY, 0.12, 36.90, (floorY + ceilY) / 2, 10.94, M.frameDark, g, { cast: false });
-    box(0.12, 0.12, 4.8, 36.90, floorY + 0.05, 8.55, M.frameDark, g, { cast: false });
-    box(0.12, 0.12, 4.8, 36.90, ceilY - 0.05, 8.55, M.frameDark, g, { cast: false });
+    const gl = new THREE.Mesh(new THREE.BoxGeometry(12.8, ceilY - floorY - 0.1, 0.04), M.glassLite);
+    gl.position.set(30.55, (floorY + ceilY) / 2, 6.22); gl.castShadow = false; gl.receiveShadow = false; g.add(gl);
+    for (let x = 24.2; x <= 36.95; x += 1.425) box(0.10, ceilY - floorY, 0.12, x, (floorY + ceilY) / 2, 6.20, M.frameDark, g, { cast: false });
+    box(12.85, 0.12, 0.12, 30.55, floorY + 0.05, 6.20, M.frameDark, g, { cast: false });
+    box(12.85, 0.12, 0.12, 30.55, ceilY - 0.05, 6.20, M.frameDark, g, { cast: false });
+    box(12.85, 0.10, 0.12, 30.55, 11.2, 6.20, M.frameDark, g, { cast: false });
+    const gl2 = new THREE.Mesh(new THREE.BoxGeometry(0.04, ceilY - floorY - 0.1, 2.6), M.glassLite);
+    gl2.position.set(36.90, (floorY + ceilY) / 2, 7.55); gl2.castShadow = false; gl2.receiveShadow = false; g.add(gl2);
+    for (let z = 6.35; z <= 8.86; z += 1.25) box(0.12, ceilY - floorY, 0.10, 36.90, (floorY + ceilY) / 2, z, M.frameDark, g, { cast: false });
+    box(0.12, ceilY - floorY, 0.12, 36.90, (floorY + ceilY) / 2, 8.94, M.frameDark, g, { cast: false });
+    box(0.12, 0.12, 2.7, 36.90, floorY + 0.05, 7.55, M.frameDark, g, { cast: false });
+    box(0.12, 0.12, 2.7, 36.90, ceilY - 0.05, 7.55, M.frameDark, g, { cast: false });
   }
   // 3 hốc tròn giật cấp trên trần, mỗi hốc 1 quạt trần 5 cánh trắng
-  for (const fx of [24.0, 28.2, 32.4]) {
-    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.95, 0.07, 8, 28), I.ceilWhite);
-    ring.rotation.x = Math.PI / 2; ring.position.set(fx, ceilY - 0.02, 8.5); ring.castShadow = false; g.add(ring);
-    const rec = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 0.95, 0.26, 28), new THREE.MeshStandardMaterial({ color: 0xe9e7e0, roughness: 0.9 }));
-    rec.position.set(fx, ceilY - 0.10, 8.5); rec.castShadow = false; g.add(rec);
-    addCeilingFan(g, fx, ceilY - 0.36, 8.5);
+  for (const fx of [27.4, 30.6, 33.8]) {
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.72, 0.055, 8, 28), I.ceilWhite);
+    ring.rotation.x = Math.PI / 2; ring.position.set(fx, ceilY - 0.02, 7.55); ring.castShadow = false; g.add(ring);
+    const rec = new THREE.Mesh(new THREE.CylinderGeometry(0.72, 0.72, 0.22, 28), new THREE.MeshStandardMaterial({ color: 0xe9e7e0, roughness: 0.9 }));
+    rec.position.set(fx, ceilY - 0.09, 7.55); rec.castShadow = false; g.add(rec);
+    addCeilingFan(g, fx, ceilY - 0.34, 7.55);
   }
-  addRoundDownlights(g, [[22.0, 7.2], [26.2, 10.0], [30.3, 7.0], [34.5, 10.0], [35.8, 7.0]], ceilY - 0.015, 0.11, I.emitWhite);
+  addRoundDownlights(g, [[25.8, 6.8], [28.2, 8.5], [29.0, 6.9], [32.2, 8.5], [34.6, 6.8], [35.6, 8.4]], ceilY - 0.015, 0.11, I.emitWhite);
   // cột trụ tròn trắng sát vách kính
-  for (const cxz of [[22.9, 6.95], [35.0, 6.95]]) {
-    const col = new THREE.Mesh(new THREE.CylinderGeometry(0.30, 0.30, ceilY - floorY, 20), M.colWhite);
+  for (const cxz of [[26.3, 6.62], [35.3, 6.62]]) {
+    const col = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, ceilY - floorY, 20), M.colWhite);
     col.position.set(cxz[0], (floorY + ceilY) / 2, cxz[1]); col.castShadow = false; col.receiveShadow = true; g.add(col);
   }
   // bàn vuông mặt xám + ghế café nhựa màu kem-bê (4 bàn, 12 ghế)
-  for (const tx of [23.8, 27.6, 31.4, 35.0]) {
-    const tz = 9.35;
+  for (const tx of [26.6, 29.3, 32.0, 34.7]) {
+    const tz = 7.55;
     box(0.95, 0.06, 0.95, tx, floorY + 0.74, tz, I.tableGray, g, { cast: false });
     box(0.09, 0.72, 0.09, tx, floorY + 0.37, tz, I.chairBlack, g, { cast: false });
     box(0.60, 0.04, 0.60, tx, floorY + 0.03, tz, I.chairBlack, g, { cast: false });
-    for (const [dx, dz, ry] of [[-0.75, 0, 0.9], [0.75, 0, -0.9], [0, 0.78, Math.PI]]) {
+    for (const [dx, dz, ry] of [[-0.75, 0, 0.9], [0.75, 0, -0.9], [0, 0.72, Math.PI]]) {
       const cg = new THREE.Group(); cg.position.set(tx + dx, floorY, tz + dz); cg.rotation.y = ry;
       box(0.40, 0.06, 0.40, 0, 0.46, 0, I.creamChair, cg, { cast: false });
       box(0.40, 0.42, 0.05, 0, 0.74, -0.18, I.creamChair, cg, { cast: false });
@@ -1451,99 +1450,99 @@ function hideInPlan(mesh) { mesh.userData.planHide = true; planHide.push(mesh); 
     }
   }
   // 2 đôn gỗ cao + giá vẽ tranh đen trắng + quạt điều hoà di động
-  for (const sx of [26.0, 33.2]) {
-    box(0.42, 0.95, 0.42, sx, floorY + 0.475, 6.85, I.woodPanel, g, { cast: false });
+  for (const sx of [25.4, 35.5]) {
+    box(0.42, 0.95, 0.42, sx, floorY + 0.475, 8.55, I.woodPanel, g, { cast: false });
   }
-  box(0.55, 0.85, 0.05, 21.2, floorY + 0.55, 9.9, I.whiteWall, g, { cast: false });
-  box(0.60, 0.06, 0.5, 21.2, floorY + 0.12, 9.9, I.blackMetal, g, { cast: false });
-  box(0.09, 1.55, 0.45, 21.2, floorY + 1.2, 9.9, I.blackMetal, g, { cast: false });
-  box(0.34, 0.85, 0.34, 29.9, floorY + 0.43, 10.55, I.whiteWall, g, { cast: false });
+  box(0.55, 0.85, 0.05, 24.9, floorY + 0.55, 8.55, I.whiteWall, g, { cast: false });
+  box(0.60, 0.06, 0.5, 24.9, floorY + 0.12, 8.55, I.blackMetal, g, { cast: false });
+  box(0.09, 1.55, 0.45, 24.9, floorY + 1.2, 8.55, I.blackMetal, g, { cast: false });
+  box(0.34, 0.85, 0.34, 30.1, floorY + 0.43, 8.55, I.whiteWall, g, { cast: false });
   const fanDisc = new THREE.Mesh(new THREE.CircleGeometry(0.23, 16), I.blackMetal);
-  fanDisc.position.set(29.9, floorY + 0.55, 10.37); g.add(fanDisc);
+  fanDisc.position.set(30.1, floorY + 0.55, 8.37); g.add(fanDisc);
 }
 
-/* ---------- F2. HALL OF HOPE — TẦNG 3 (x 20..37, z 16..26) ---------- */
+/* ---------- F2. HALL OF HOPE — TẦNG 3 (x 24..37, z 15..27) ---------- */
 {
   const g = floorGroups[3], baseY = 8.74, floorY = 8.82, ceilY = 15.10;
   // sàn gỗ thanh ghép nâu vàng bán bóng
-  boxAt(20.15, 36.85, floorY - 0.03, floorY, 16.15, 25.95, I.woodGoldFloor, g, { cast: false });
-  // tường gạch đỏ để trần: bên trái, bên phải, phía trước; tường sân khấu z=26 nan ngang trắng ron đen
-  boxAt(20.08, 20.20, baseY, ceilY, 16.1, 26.0, I.brick, g, { cast: false });
-  boxAt(36.80, 36.92, baseY, ceilY, 16.1, 26.0, I.brick, g, { cast: false });
-  boxAt(20.15, 36.85, baseY, ceilY, 16.02, 16.14, I.brick, g, { cast: false });
-  boxAt(20.15, 36.85, baseY, ceilY, 25.88, 26.02, I.slatWhite, g, { cast: false });
+  boxAt(24.15, 36.85, floorY - 0.03, floorY, 15.15, 26.95, I.woodGoldFloor, g, { cast: false });
+  // tường gạch đỏ để trần: bên trái, bên phải, phía trước; tường sân khấu z=27 nan ngang trắng ron đen
+  boxAt(24.08, 24.20, baseY, ceilY, 15.1, 27.0, I.brick, g, { cast: false });
+  boxAt(36.80, 36.92, baseY, ceilY, 15.1, 27.0, I.brick, g, { cast: false });
+  boxAt(24.15, 36.85, baseY, ceilY, 15.02, 15.14, I.brick, g, { cast: false });
+  boxAt(24.15, 36.85, baseY, ceilY, 26.88, 27.02, I.slatWhite, g, { cast: false });
   // trụ gạch nhô (pilaster) trên tường bên
-  for (const px of [22.8, 26.2, 33.8, 35.4]) boxAt(px - 0.24, px + 0.24, baseY, ceilY, 16.16, 16.34, I.brick, g, { cast: false });
-  for (const pz of [17.4, 22.0, 24.3]) boxAt(20.20, 20.40, baseY, ceilY, pz - 0.26, pz + 0.26, I.brick, g, { cast: false });
+  for (const px of [26.2, 29.8, 33.2, 35.4]) boxAt(px - 0.24, px + 0.24, baseY, ceilY, 15.16, 15.34, I.brick, g, { cast: false });
+  for (const pz of [17.0, 23.4, 25.8]) boxAt(24.20, 24.40, baseY, ceilY, pz - 0.26, pz + 0.26, I.brick, g, { cast: false });
   // trần kỹ thuật sơn đen
-  hideInPlan(boxAt(20.15, 36.85, ceilY, ceilY + 0.10, 16.1, 26.0, I.ceilingBlack, g, { cast: false }));
+  hideInPlan(boxAt(24.15, 36.85, ceilY, ceilY + 0.10, 15.1, 27.0, I.ceilingBlack, g, { cast: false }));
   // ống gió lộ trần
-  for (const dz of [17.2, 21.6, 24.8]) {
-    const duct = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.34, 16.4, 14), I.duct);
-    duct.rotation.z = Math.PI / 2; duct.position.set(28.5, ceilY - 0.52, dz); duct.castShadow = false; g.add(duct);
-    for (let dx = 20.8; dx < 36.6; dx += 2.6) {
+  for (const dz of [16.8, 21.0, 25.0]) {
+    const duct = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.34, 12.5, 14), I.duct);
+    duct.rotation.z = Math.PI / 2; duct.position.set(30.5, ceilY - 0.52, dz); duct.castShadow = false; g.add(duct);
+    for (let dx = 24.9; dx < 36.4; dx += 2.2) {
       const strap = new THREE.Mesh(new THREE.TorusGeometry(0.36, 0.03, 6, 14), I.blackMetal);
       strap.rotation.y = Math.PI / 2; strap.position.set(dx, ceilY - 0.52, dz); g.add(strap);
     }
-    addHangingRod(g, 21.2, ceilY, ceilY - 0.52, dz, I.blackMetal);
-    addHangingRod(g, 35.8, ceilY, ceilY - 0.52, dz, I.blackMetal);
+    addHangingRod(g, 24.7, ceilY, ceilY - 0.52, dz, I.blackMetal);
+    addHangingRod(g, 36.3, ceilY, ceilY - 0.52, dz, I.blackMetal);
   }
-  box(15.8, 0.34, 0.62, 28.5, ceilY - 0.30, 19.4, I.duct, g, { cast: false });
+  box(12.1, 0.34, 0.62, 30.5, ceilY - 0.30, 18.8, I.duct, g, { cast: false });
   // miệng gió tròn đen
-  for (const [vx, vz] of [[23.0, 19.2], [28.6, 18.0], [33.6, 20.6], [25.2, 23.6], [31.6, 23.4]]) {
+  for (const [vx, vz] of [[26.2, 18.2], [30.5, 17.4], [34.4, 19.5], [27.6, 23.6], [33.0, 23.4]]) {
     const v = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.34, 0.10, 16), I.blackMetal);
     v.position.set(vx, ceilY - 0.06, vz); v.castShadow = false; g.add(v);
     const ring = new THREE.Mesh(new THREE.TorusGeometry(0.28, 0.04, 6, 14), I.duct);
     ring.rotation.x = Math.PI / 2; ring.position.set(vx, ceilY - 0.12, vz); g.add(ring);
   }
   // ~14 đèn thả chụp vòm đen phát sáng trắng
-  const lampX = [22.4, 25.0, 27.6, 30.2, 32.8, 35.2];
-  for (let i = 0; i < lampX.length; i++) for (const lz of [18.4, 22.2]) addDomeLamp(g, lampX[i], 13.55, lz, ceilY);
-  addDomeLamp(g, 28.8, 13.55, 24.4, ceilY); addDomeLamp(g, 33.0, 13.55, 24.4, ceilY);
+  const lampX = [25.0, 27.1, 29.3, 31.5, 33.6, 35.5];
+  for (let i = 0; i < lampX.length; i++) for (const lz of [17.2, 21.0]) addDomeLamp(g, lampX[i], 13.55, lz, ceilY);
+  addDomeLamp(g, 30.8, 13.55, 24.9, ceilY); addDomeLamp(g, 33.6, 13.55, 24.9, ceilY);
   // 2 cụm loa treo + 1 máy chiếu trắng
-  addSpeakerHang(g, 21.6, 13.3, 17.0, I.blackMetal, 2, 0.52);
-  addSpeakerHang(g, 33.4, 13.3, 24.9, I.blackMetal, 2, 0.52);
-  addProjector(g, 28.9, 13.5, 18.8, I.whiteWall);
+  addSpeakerHang(g, 25.0, 13.3, 16.1, I.blackMetal, 2, 0.52);
+  addSpeakerHang(g, 33.8, 13.3, 25.3, I.blackMetal, 2, 0.52);
+  addProjector(g, 30.5, 13.5, 17.5, I.whiteWall);
 
   // bục sân khấu gỗ sáng thấp ~0.45 m (2 bậc), chạy ngang tường trắng
   const st1 = floorY + 0.22, st2 = floorY + 0.45;
-  boxAt(21.0, 36.2, floorY, st2, 23.9, 25.88, I.woodLight, g, { cast: false });
-  boxAt(20.8, 36.4, floorY, st1, 23.3, 23.9, I.woodLight, g, { cast: false });
+  boxAt(25.0, 36.2, floorY, st2, 25.4, 26.88, I.woodLight, g, { cast: false });
+  boxAt(24.8, 36.4, floorY, st1, 24.8, 25.4, I.woodLight, g, { cast: false });
   // màn chiếu trắng lớn giữa tường trắng (lệch trái so với thánh giá đen)
-  box(5.4, 2.75, 0.05, 25.4, 11.75, 25.84, I.screenWhite, g, { cast: false, recv: false });
-  box(5.7, 0.10, 0.12, 25.4, 13.14, 25.82, I.blackMetal, g, { cast: false });
-  box(5.7, 0.10, 0.12, 25.4, 10.36, 25.82, I.blackMetal, g, { cast: false });
+  box(4.6, 2.4, 0.05, 28.8, 11.55, 26.86, I.screenWhite, g, { cast: false, recv: false });
+  box(4.9, 0.10, 0.12, 28.8, 12.78, 26.84, I.blackMetal, g, { cast: false });
+  box(4.9, 0.10, 0.12, 28.8, 10.32, 26.84, I.blackMetal, g, { cast: false });
   // thánh giá 1: đen mảnh lệch phải tường trắng sân khấu
   {
     const c1 = makeCrossMesh(0.17, 4.25, 3.05, 1.65, 0.09, I.blackMetal);
-    c1.position.set(32.4, st2, 25.82); g.add(c1);
+    c1.position.set(34.4, st2, 26.84); g.add(c1);
   }
   // thánh giá 2: âm trong trụ gạch đỏ bên phải, khung gỗ nâu, lòng phát sáng xanh dương
   {
-    boxAt(36.42, 36.80, baseY, 14.2, 20.2, 21.8, I.brick, g, { cast: false });
-    backlitCross(g, 36.38, 9.55, 21.0, 0.26, 3.3, 2.35, 1.5, I.emitBlue, I.emitBlue, -Math.PI / 2, -0.045);
+    boxAt(36.44, 36.80, baseY, 14.2, 20.6, 22.2, I.brick, g, { cast: false });
+    backlitCross(g, 36.38, 9.55, 21.4, 0.26, 3.3, 2.35, 1.5, I.emitBlue, I.emitBlue, -Math.PI / 2, -0.045);
     // khung gỗ nâu bao quanh thánh giá âm
-    const fr = new THREE.Group(); fr.position.set(36.35, 9.35, 21.0); fr.rotation.y = -Math.PI / 2; g.add(fr);
+    const fr = new THREE.Group(); fr.position.set(36.35, 9.35, 21.4); fr.rotation.y = -Math.PI / 2; g.add(fr);
     box(1.05, 0.14, 0.12, 0, 0, 0, I.woodDark, fr, { cast: false });
     box(1.05, 0.14, 0.12, 0, 3.7, 0, I.woodDark, fr, { cast: false });
     box(0.14, 3.85, 0.12, -0.46, 1.85, 0, I.woodDark, fr, { cast: false });
     box(0.14, 3.85, 0.12, 0.46, 1.85, 0, I.woodDark, fr, { cast: false });
   }
   // bục giảng gỗ sáng + chân micro + 2 loa kiểm âm sàn
-  box(0.62, 1.08, 0.52, 30.1, st2 + 0.54, 24.7, I.woodLight, g, { cast: false });
-  const lectTop = box(0.72, 0.08, 0.58, 30.1, st2 + 1.12, 24.7, I.woodLight, g, { cast: false }); lectTop.rotation.x = -0.18;
+  box(0.62, 1.08, 0.52, 31.4, st2 + 0.54, 26.0, I.woodLight, g, { cast: false });
+  const lectTop = box(0.72, 0.08, 0.58, 31.4, st2 + 1.12, 26.0, I.woodLight, g, { cast: false }); lectTop.rotation.x = -0.18;
   const mic = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 1.45, 6), I.blackMetal);
-  mic.position.set(29.3, st2 + 0.72, 24.5); mic.rotation.x = 0.28; g.add(mic);
-  box(0.34, 0.035, 0.34, 29.3, st2 + 0.02, 24.5, I.blackMetal, g, { cast: false });
-  addFloorMonitor(g, 27.5, st2, 23.45, 0);
-  addFloorMonitor(g, 32.2, st2, 23.45, 0);
+  mic.position.set(30.6, st2 + 0.72, 25.8); mic.rotation.x = 0.28; g.add(mic);
+  box(0.34, 0.035, 0.34, 30.6, st2 + 0.02, 25.8, I.blackMetal, g, { cast: false });
+  addFloorMonitor(g, 29.2, st2, 24.95, 0);
+  addFloorMonitor(g, 33.0, st2, 24.95, 0);
   // cửa đôi trắng viền đen + thanh đẩy trên tường gạch trái + biển EXIT xanh lá phát sáng
   {
-    const dz = 19.2, dw = 1.9, dh = 2.25;
-    box(0.10, dh, dw + 0.24, 20.26, floorY + dh / 2, dz, I.blackMetal, g, { cast: false });
-    box(0.07, dh - 0.12, dw / 2 - 0.03, 20.31, floorY + dh / 2 - 0.02, dz - dw / 4, I.whiteWall, g, { cast: false });
-    box(0.07, dh - 0.12, dw / 2 - 0.03, 20.31, floorY + dh / 2 - 0.02, dz + dw / 4, I.whiteWall, g, { cast: false });
-    box(0.08, 0.08, dw - 0.10, 20.36, floorY + 1.05, dz, I.chrome, g, { cast: false });
+    const dz = 18.8, dw = 1.9, dh = 2.25;
+    box(0.10, dh, dw + 0.24, 24.26, floorY + dh / 2, dz, I.blackMetal, g, { cast: false });
+    box(0.07, dh - 0.12, dw / 2 - 0.03, 24.31, floorY + dh / 2 - 0.02, dz - dw / 4, I.whiteWall, g, { cast: false });
+    box(0.07, dh - 0.12, dw / 2 - 0.03, 24.31, floorY + dh / 2 - 0.02, dz + dw / 4, I.whiteWall, g, { cast: false });
+    box(0.08, 0.08, dw - 0.10, 24.36, floorY + 1.05, dz, I.chrome, g, { cast: false });
     const texExit = makeCanvasTexture(256, 96, (ctx, w, h) => {
       ctx.fillStyle = '#0c1a10'; ctx.fillRect(0, 0, w, h);
       ctx.fillStyle = '#34e262'; ctx.font = '900 62px Arial, Helvetica, sans-serif';
@@ -1551,45 +1550,46 @@ function hideInPlan(mesh) { mesh.userData.planHide = true; planHide.push(mesh); 
     });
     const exitMat = new THREE.MeshBasicMaterial({ map: texExit, toneMapped: false });
     const ex = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.34, 0.9), exitMat);
-    ex.position.set(20.28, floorY + 2.72, dz); ex.castShadow = false; g.add(ex);
+    ex.position.set(24.28, floorY + 2.72, dz); ex.castShadow = false; g.add(ex);
   }
   // ghế rời: khung đen, mặt gỗ ép vàng, lưng xám đậm xen gỗ nâu; 7 hàng, 2 khối, lối đi giữa
   {
-    const zRows = []; for (let i = 0; i < 7; i++) zRows.push(17.55 + i * 0.86);
-    const xsL = [21.9, 22.9, 23.9, 24.9, 25.9, 26.8];
-    const xsR = [30.0, 31.0, 32.0, 33.0, 34.0, 34.9];
+    const zRows = []; for (let i = 0; i < 7; i++) zRows.push(16.4 + i * 1.0);
+    const xsL = [25.2, 26.2, 27.2, 28.2, 29.1];
+    const xsR = [31.8, 32.8, 33.8, 34.8, 35.6];
     const style = { seat: I.plyWood, backA: I.backGray, backB: I.backWood, leg: I.blackMetal };
     addChairSet(g, chairSpots(xsL, zRows).concat(chairSpots(xsR, zRows)), floorY, style);
   }
   // gương lớn áp tường phải phía sau + 3 rèm cuốn trắng
-  const mirror = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 3.0), new THREE.MeshStandardMaterial({ color: 0xc8d6dc, roughness: 0.12, metalness: 0.75 }));
-  mirror.rotation.y = -Math.PI / 2; mirror.position.set(36.77, 11.1, 24.2); mirror.castShadow = false; g.add(mirror);
-  box(2.75, 0.10, 0.08, 36.74, 12.65, 24.2, I.blackMetal, g, { cast: false });
-  box(2.75, 0.10, 0.08, 36.74, 9.55, 24.2, I.blackMetal, g, { cast: false });
-  for (const bz of [17.0, 18.8, 23.0]) box(2.2, 1.4, 0.06, 23.9, 13.4, 16.22, I.whiteWall, g, { cast: false });
+  const mirror = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 2.6), new THREE.MeshStandardMaterial({ color: 0xc8d6dc, roughness: 0.12, metalness: 0.75 }));
+  mirror.rotation.y = -Math.PI / 2; mirror.position.set(36.77, 11.1, 24.4); mirror.castShadow = false; g.add(mirror);
+  box(0.08, 0.10, 2.3, 36.74, 12.45, 24.4, I.blackMetal, g, { cast: false });
+  box(0.08, 0.10, 2.3, 36.74, 9.75, 24.4, I.blackMetal, g, { cast: false });
+  for (const bx of [27.2, 30.5, 33.9]) box(2.0, 1.4, 0.06, bx, 13.4, 15.36, I.whiteWall, g, { cast: false });
 }
 
-/* ---------- F3. AGAPE SANCTUARY — TẦNG 3 (x 8..20, z 6..23) ---------- */
+/* ---------- F3. AGAPE SANCTUARY — TẦNG 3 (x 8..24, z 6..30) ---------- */
 {
   const g = floorGroups[3], baseY = 8.74, floorY = 8.80, ceilY = 15.12;
   // tường trắng/trắng kem
-  boxAt(8.06, 8.18, baseY, ceilY, 6.1, 23.0, I.whiteWall, g, { cast: false });
-  boxAt(19.82, 19.94, baseY, ceilY, 6.1, 23.0, I.whiteWall, g, { cast: false });
-  boxAt(8.06, 19.94, baseY, ceilY, 22.88, 23.02, I.creamWall, g, { cast: false });
-  boxAt(8.06, 19.94, baseY, ceilY, 6.02, 6.14, I.whiteWall, g, { cast: false });
+  boxAt(8.06, 8.18, baseY, ceilY, 6.1, 30.0, I.whiteWall, g, { cast: false });
+  boxAt(23.82, 23.94, baseY, ceilY, 6.1, 30.0, I.whiteWall, g, { cast: false });
+  boxAt(8.06, 23.94, baseY, ceilY, 29.88, 30.02, I.creamWall, g, { cast: false });
+  boxAt(8.06, 23.94, baseY, ceilY, 6.02, 6.14, I.whiteWall, g, { cast: false });
   // sàn thảm đen khu ngồi + sân khấu gỗ sáng
-  boxAt(8.2, 19.8, floorY - 0.03, floorY, 6.2, 20.05, I.carpetBlack, g, { cast: false });
+  boxAt(8.2, 23.8, floorY - 0.03, floorY, 6.2, 25.85, I.carpetBlack, g, { cast: false });
   const st1 = floorY + 0.16, st2 = floorY + 0.32;
-  boxAt(8.8, 19.3, floorY, st2, 20.45, 22.9, I.woodLight, g, { cast: false });
-  boxAt(8.6, 19.5, floorY, st1, 20.05, 20.45, I.woodLight, g, { cast: false });
+  boxAt(8.9, 23.1, floorY, st2, 26.45, 29.85, I.woodLight, g, { cast: false });
+  boxAt(8.7, 23.3, floorY, st1, 25.85, 26.45, I.woodLight, g, { cast: false });
 
   // trần thạch cao trắng giật cấp uốn cong (ExtrudeGeometry + Shape cong)
-  hideInPlan(boxAt(8.10, 19.90, ceilY, ceilY + 0.08, 6.15, 22.95, I.ceilWhite, g, { cast: false }));
+  hideInPlan(boxAt(8.10, 23.90, ceilY, ceilY + 0.08, 6.15, 29.95, I.ceilWhite, g, { cast: false }));
   {
+    const z0 = 7.2, z1 = 27.7, zm = (z0 + z1) / 2;
     const mkSoffit = (xIn, xOut, bulge, flip) => {
       const s = new THREE.Shape();
-      s.moveTo(xIn, 6.9); s.lineTo(xIn, 21.4); s.lineTo(xOut, 21.4);
-      s.quadraticCurveTo(flip ? xIn + bulge : xIn - bulge, 14.15, xIn, 6.9);
+      s.moveTo(xIn, z0); s.lineTo(xIn, z1); s.lineTo(xOut, z1);
+      s.quadraticCurveTo(flip ? xIn + bulge : xIn - bulge, zm, xIn, z0);
       s.closePath();
       const eg = new THREE.ExtrudeGeometry(s, { depth: 0.22, bevelEnabled: false, curveSegments: 28 });
       const m = new THREE.Mesh(eg, I.ceilWhite);
@@ -1597,176 +1597,176 @@ function hideInPlan(mesh) { mesh.userData.planHide = true; planHide.push(mesh); 
       m.castShadow = false; m.receiveShadow = false; g.add(m); hideInPlan(m);
       return m;
     };
-    mkSoffit(12.9, 8.3, 1.9, false);
-    mkSoffit(15.1, 19.7, 1.9, true);
+    mkSoffit(14.6, 8.4, 2.2, false);
+    mkSoffit(17.4, 23.6, 2.2, true);
     // dải cove LED trắng chạy theo mép cong (các đoạn thẳng nhỏ theo parabol)
-    for (let k = 0; k <= 16; k++) {
-      const t = k / 16, zz = 6.9 + t * 14.5;
-      const xxL = 12.9 - 2 * t * (1 - t) * 0.95;
-      const xxR = 15.1 + 2 * t * (1 - t) * 0.95;
+    for (let k = 0; k <= 22; k++) {
+      const t = k / 22, zz = z0 + t * (z1 - z0);
+      const xxL = 14.6 - 2 * t * (1 - t) * 1.1;
+      const xxR = 17.4 + 2 * t * (1 - t) * 1.1;
       if (k % 2 === 0) {
         hideInPlan(box(0.12, 0.05, 0.72, xxL, ceilY - 0.35, zz, I.emitWhite, g, { cast: false, recv: false }));
         hideInPlan(box(0.12, 0.05, 0.72, xxR, ceilY - 0.35, zz, I.emitWhite, g, { cast: false, recv: false }));
       }
     }
   }
-  addRoundDownlights(g, [[9.5, 8.2], [9.5, 12.2], [9.5, 16.2], [18.5, 8.2], [18.5, 12.2], [18.5, 16.2], [14, 8.0], [14, 12.0], [14, 17.6]], ceilY - 0.02, 0.12, I.emitWhite);
+  addRoundDownlights(g, [[9.8, 8.7], [9.8, 14.1], [9.8, 19.7], [9.8, 24.6], [22.0, 8.7], [22.0, 14.1], [22.0, 19.7], [22.0, 24.6], [16, 8.4], [16, 12.6], [16, 17.4], [16, 22.3]], ceilY - 0.02, 0.12, I.emitWhite);
   // gờ cong lượn sóng trên tường hậu sân khấu (3 đường sóng nổi trắng)
   for (const wy of [10.1, 11.5, 12.9]) {
     const pts = [];
-    for (let i = 0; i <= 32; i++) {
-      const xx = 9.0 + (10.4 * i) / 32;
-      pts.push(new THREE.Vector3(xx, wy + Math.sin(i * 0.55) * 0.22, 22.82));
+    for (let i = 0; i <= 40; i++) {
+      const xx = 9.0 + (14.0 * i) / 40;
+      pts.push(new THREE.Vector3(xx, wy + Math.sin(i * 0.55) * 0.22, 29.72));
     }
-    const tube = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 40, 0.07, 6, false), I.whiteWall);
+    const tube = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 50, 0.07, 6, false), I.whiteWall);
     tube.castShadow = false; g.add(tube);
   }
   // 2 dải đèn đứng phát sáng trắng hai bên thánh giá
-  box(0.26, 4.9, 0.07, 11.6, 11.65, 22.83, I.emitWhite, g, { cast: false, recv: false });
-  box(0.26, 4.9, 0.07, 16.4, 11.65, 22.83, I.emitWhite, g, { cast: false, recv: false });
+  box(0.26, 4.9, 0.07, 13.0, 11.65, 29.73, I.emitWhite, g, { cast: false, recv: false });
+  box(0.26, 4.9, 0.07, 19.0, 11.65, 29.73, I.emitWhite, g, { cast: false, recv: false });
   // thánh giá lớn nâu đậm/đen ở giữa, viền sau phát sáng trắng (backlit)
-  backlitCross(g, 14.0, st2, 22.80, 0.34, 5.35, 3.85, 2.25, I.woodDark, I.emitWhite, 0);
-  // giàn đèn sân khấu đen ~11 spotlight treo trước sân khấu
-  box(10.6, 0.14, 0.14, 14.0, 14.05, 19.75, I.blackMetal, g, { cast: false });
-  addHangingRod(g, 9.1, ceilY, 14.05, 19.75, I.blackMetal);
-  addHangingRod(g, 18.9, ceilY, 14.05, 19.75, I.blackMetal);
-  for (let i = 0; i < 11; i++) {
-    const sx = 9.5 + i * 0.9;
+  backlitCross(g, 16.0, st2, 29.70, 0.38, 5.5, 4.0, 2.5, I.woodDark, I.emitWhite, 0);
+  // giàn đèn sân khấu đen ~12 spotlight treo trước sân khấu
+  box(12.8, 0.14, 0.14, 16.0, 14.05, 25.55, I.blackMetal, g, { cast: false });
+  addHangingRod(g, 9.6, ceilY, 14.05, 25.55, I.blackMetal);
+  addHangingRod(g, 22.4, ceilY, 14.05, 25.55, I.blackMetal);
+  for (let i = 0; i < 12; i++) {
+    const sx = 10.0 + i * (12.0 / 11);
     const body = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.11, 0.3, 10), I.blackMetal);
-    body.position.set(sx, 13.78, 19.85); body.rotation.x = 0.45; body.castShadow = false; g.add(body);
+    body.position.set(sx, 13.78, 25.65); body.rotation.x = 0.45; body.castShadow = false; g.add(body);
     const lens = new THREE.Mesh(new THREE.CircleGeometry(0.085, 10), I.emitWhite);
-    lens.position.set(sx, 13.64, 19.99); lens.rotation.x = Math.PI / 2 + 0.45; lens.castShadow = false; g.add(lens);
+    lens.position.set(sx, 13.64, 25.79); lens.rotation.x = Math.PI / 2 + 0.45; lens.castShadow = false; g.add(lens);
   }
   // 2 máy chiếu trắng treo trần
-  addProjector(g, 10.6, 13.75, 17.6, I.whiteWall);
-  addProjector(g, 17.4, 13.75, 17.6, I.whiteWall);
+  addProjector(g, 12.0, 13.75, 22.0, I.whiteWall);
+  addProjector(g, 20.0, 13.75, 22.0, I.whiteWall);
   // loa đen treo trần + 2 loa cột trắng gắn tường
-  addSpeakerHang(g, 9.0, 13.4, 18.7, I.blackMetal, 1, 0);
-  addSpeakerHang(g, 18.2, 13.4, 18.7, I.blackMetal, 1, 0);
-  box(0.34, 1.55, 0.34, 8.38, 11.9, 21.9, I.whiteWall, g, { cast: false });
-  box(0.34, 1.55, 0.34, 19.62, 11.9, 21.9, I.whiteWall, g, { cast: false });
+  addSpeakerHang(g, 9.5, 13.4, 24.2, I.blackMetal, 1, 0);
+  addSpeakerHang(g, 22.5, 13.4, 24.2, I.blackMetal, 1, 0);
+  box(0.34, 1.55, 0.34, 8.38, 11.9, 28.7, I.whiteWall, g, { cast: false });
+  box(0.34, 1.55, 0.34, 23.62, 11.9, 28.7, I.whiteWall, g, { cast: false });
   // bàn gỗ nâu sẫm giữa + bục giảng gỗ sáng + kệ 4 chân đen + 4 loa kiểm âm sàn
-  box(1.75, 0.78, 0.72, 14.0, st2 + 0.39, 21.3, I.woodDark, g, { cast: false });
-  box(1.95, 0.07, 0.86, 14.0, st2 + 0.81, 21.3, I.woodDark, g, { cast: false });
-  box(0.62, 1.02, 0.48, 11.3, st2 + 0.51, 21.6, I.woodLight, g, { cast: false });
-  const podiumTop = box(0.72, 0.08, 0.56, 11.3, st2 + 1.05, 21.6, I.woodLight, g, { cast: false }); podiumTop.rotation.x = -0.16;
-  box(0.75, 0.06, 0.55, 9.6, st2 + 0.75, 21.6, I.blackMetal, g, { cast: false });
-  for (const [sx, sz] of [[-0.32, -0.22], [0.32, -0.22], [-0.32, 0.22], [0.32, 0.22]]) box(0.05, 0.75, 0.05, 9.6 + sx, st2 + 0.375, 21.6 + sz, I.blackMetal, g, { cast: false });
-  addFloorMonitor(g, 11.6, st2, 20.25, 0); addFloorMonitor(g, 13.4, st2, 20.25, 0);
-  addFloorMonitor(g, 15.6, st2, 20.25, 0); addFloorMonitor(g, 17.2, st2, 20.25, 0);
+  box(2.2, 0.78, 0.9, 16.0, st2 + 0.39, 28.2, I.woodDark, g, { cast: false });
+  box(2.4, 0.07, 1.0, 16.0, st2 + 0.81, 28.2, I.woodDark, g, { cast: false });
+  box(0.62, 1.02, 0.48, 12.5, st2 + 0.51, 28.4, I.woodLight, g, { cast: false });
+  const podiumTop = box(0.72, 0.08, 0.56, 12.5, st2 + 1.05, 28.4, I.woodLight, g, { cast: false }); podiumTop.rotation.x = -0.16;
+  box(0.75, 0.06, 0.55, 10.4, st2 + 0.75, 28.4, I.blackMetal, g, { cast: false });
+  for (const [sx, sz] of [[-0.32, -0.22], [0.32, -0.22], [-0.32, 0.22], [0.32, 0.22]]) box(0.05, 0.75, 0.05, 10.4 + sx, st2 + 0.375, 28.4 + sz, I.blackMetal, g, { cast: false });
+  addFloorMonitor(g, 12.2, st2, 26.25, 0); addFloorMonitor(g, 14.6, st2, 26.25, 0);
+  addFloorMonitor(g, 17.4, st2, 26.25, 0); addFloorMonitor(g, 19.8, st2, 26.25, 0);
   // buồng kính đựng bộ trống ở bên PHẢI sân khấu
-  addDrumBooth(g, 18.0, st2, 21.45, 1.85, 1.5, 2.05, I.drumRed);
+  addDrumBooth(g, 21.5, st2, 28.2, 2.2, 1.7, 2.2, I.drumRed);
   // keyboard + đàn phủ bạt dưới sàn phải
   {
-    const kx = 16.4, kz = 19.35, ky = floorY;
+    const kx = 19.6, kz = 24.7, ky = floorY;
     box(1.0, 0.06, 0.32, kx, ky + 0.72, kz, I.blackMetal, g, { cast: false });
     box(0.88, 0.03, 0.18, kx, ky + 0.765, kz + 0.02, I.ivory, g, { cast: false });
     for (const s of [-1, 1]) {
       const l1 = box(0.04, 0.9, 0.04, kx + s * 0.15, ky + 0.42, kz, I.blackMetal, g, { cast: false }); l1.rotation.z = s * 0.42;
       const l2 = box(0.04, 0.9, 0.04, kx + s * 0.15, ky + 0.42, kz, I.blackMetal, g, { cast: false }); l2.rotation.z = -s * 0.42;
     }
-    box(1.35, 0.55, 0.5, 18.2, ky + 0.28, 19.3, new THREE.MeshStandardMaterial({ color: 0x3a4148, roughness: 0.85 }), g, { cast: false });
+    box(1.35, 0.55, 0.5, 21.2, ky + 0.28, 24.5, new THREE.MeshStandardMaterial({ color: 0x3a4148, roughness: 0.85 }), g, { cast: false });
   }
   // ghế rời: khung đen, lưng gỗ nâu sáng, đệm vải CAM; 11 hàng, 2 khối, lối đi giữa
   {
-    const zRows = []; for (let i = 0; i < 11; i++) zRows.push(7.55 + i * 0.94);
-    const xsL = [9.3, 10.35, 11.4, 12.45, 13.35];
-    const xsR = [14.75, 15.65, 16.7, 17.75, 18.8];
+    const zRows = []; for (let i = 0; i < 11; i++) zRows.push(8.2 + i * 1.28);
+    const xsL = [9.4, 10.4, 11.4, 12.4, 13.4, 14.4];
+    const xsR = [17.6, 18.6, 19.6, 20.6, 21.6, 22.6];
     const style = { seat: I.orangeChairWood, backA: I.orangeChairWood, leg: I.chairBlack, cushion: I.cushionOrange };
     addChairSet(g, chairSpots(xsL, zRows).concat(chairSpots(xsR, zRows)), floorY, style);
   }
   // dãy cửa sổ cao rèm cuốn trắng kéo kín + lam ngang trên tường trái
-  for (const wz of [8.2, 11.4, 14.6, 17.8]) {
-    box(0.08, 3.6, 1.35, 8.20, 12.5, wz, I.whiteWall, g, { cast: false });
-    box(0.10, 0.14, 1.45, 8.22, 14.4, wz, I.ceilWhite, g, { cast: false });
-    box(0.10, 0.14, 1.45, 8.22, 10.65, wz, I.ceilWhite, g, { cast: false });
-    for (let k = 0; k < 3; k++) box(0.11, 0.06, 1.40, 8.24, 14.42 + k * 0.10, wz, I.ceilWhite, g, { cast: false });
+  for (const wz of [9.0, 12.6, 16.2, 19.8, 23.4, 27.0]) {
+    box(0.08, 3.6, 1.5, 8.20, 12.5, wz, I.whiteWall, g, { cast: false });
+    box(0.10, 0.14, 1.6, 8.22, 14.4, wz, I.ceilWhite, g, { cast: false });
+    box(0.10, 0.14, 1.6, 8.22, 10.65, wz, I.ceilWhite, g, { cast: false });
+    for (let k = 0; k < 3; k++) box(0.11, 0.06, 1.55, 8.24, 14.42 + k * 0.10, wz, I.ceilWhite, g, { cast: false });
   }
   // cửa đơn trắng viền đen góc phải xa + đèn báo sáng
-  box(0.08, 2.1, 1.0, 19.80, floorY + 1.05, 22.1, I.whiteWall, g, { cast: false });
-  box(0.10, 2.24, 1.14, 19.83, floorY + 1.12, 22.1, I.blackMetal, g, { cast: false });
+  box(0.08, 2.1, 1.0, 23.80, floorY + 1.05, 28.8, I.whiteWall, g, { cast: false });
+  box(0.10, 2.24, 1.14, 23.83, floorY + 1.12, 28.8, I.blackMetal, g, { cast: false });
   const bl = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.16, 0.34), I.emitCoolBlue);
-  bl.position.set(19.76, floorY + 2.48, 22.1); g.add(bl);
+  bl.position.set(23.76, floorY + 2.48, 28.8); g.add(bl);
 }
 
-/* ---------- F4. FAITH SANCTUARY — TẦNG 4 (x 20..37, z 12..30) ---------- */
+/* ---------- F4. FAITH SANCTUARY — TẦNG 4 (x 24..37, z 12..30) ---------- */
 {
   const g = floorGroups[4], baseY = 15.34, floorY = 15.40, ceilY = 19.30;
   // tường bên ốp panel kem/be
-  boxAt(20.10, 20.22, baseY, ceilY, 12.05, 29.4, I.creamWall, g, { cast: false });
+  boxAt(24.10, 24.22, baseY, ceilY, 12.05, 29.4, I.creamWall, g, { cast: false });
   boxAt(36.78, 36.90, baseY, ceilY, 12.05, 29.4, I.creamWall, g, { cast: false });
-  boxAt(20.10, 36.90, baseY, ceilY, 12.0, 12.12, I.creamWall, g, { cast: false });
+  boxAt(24.10, 36.90, baseY, ceilY, 12.0, 12.12, I.creamWall, g, { cast: false });
   // tường hậu 3 mảng: giữa xám ghi có 2 dải đèn dọc, hai bên trắng kem làm vùng chiếu
-  boxAt(20.22, 36.78, baseY, ceilY, 29.34, 29.50, I.greige, g, { cast: false });
-  boxAt(20.22, 25.0, baseY, ceilY, 29.28, 29.40, new THREE.MeshStandardMaterial({ color: 0xefe8d8, roughness: 0.9 }), g, { cast: false });
-  boxAt(32.0, 36.78, baseY, ceilY, 29.28, 29.40, new THREE.MeshStandardMaterial({ color: 0xefe8d8, roughness: 0.9 }), g, { cast: false });
+  boxAt(24.22, 36.78, baseY, ceilY, 29.34, 29.50, I.greige, g, { cast: false });
+  boxAt(24.22, 27.6, baseY, ceilY, 29.28, 29.40, new THREE.MeshStandardMaterial({ color: 0xefe8d8, roughness: 0.9 }), g, { cast: false });
+  boxAt(33.4, 36.78, baseY, ceilY, 29.28, 29.40, new THREE.MeshStandardMaterial({ color: 0xefe8d8, roughness: 0.9 }), g, { cast: false });
   // 2 dải đèn hắt trắng dọc 2 mép mảng xám
-  box(0.16, 3.2, 0.07, 25.18, 17.85, 29.24, I.emitWhite, g, { cast: false, recv: false });
-  box(0.16, 3.2, 0.07, 31.82, 17.85, 29.24, I.emitWhite, g, { cast: false, recv: false });
+  box(0.16, 3.2, 0.07, 27.74, 17.85, 29.24, I.emitWhite, g, { cast: false, recv: false });
+  box(0.16, 3.2, 0.07, 33.26, 17.85, 29.24, I.emitWhite, g, { cast: false, recv: false });
   // sàn thảm tấm xám caro mờ khu ngồi + sân khấu gỗ sáng cao ~0.72 m
-  boxAt(20.22, 36.78, floorY - 0.03, floorY, 12.15, 21.85, I.carpetTile, g, { cast: false });
+  boxAt(24.22, 36.78, floorY - 0.03, floorY, 12.15, 21.85, I.carpetTile, g, { cast: false });
   const stageH = 0.72, stTop = floorY + stageH;
-  boxAt(20.35, 36.65, floorY, stTop, 22.20, 29.30, I.woodLight, g, { cast: false });
+  boxAt(24.35, 36.65, floorY, stTop, 22.20, 29.30, I.woodLight, g, { cast: false });
   for (let i = 0; i < 3; i++) {
-    boxAt(20.4 + i * 0.12, 36.6 - i * 0.12, floorY, stTop - (i + 1) * 0.18, 22.20 - (3 - i) * 0.30, 22.20 - (2 - i) * 0.30 + 0.30, I.woodLight, g, { cast: false });
+    boxAt(24.4 + i * 0.12, 36.6 - i * 0.12, floorY, stTop - (i + 1) * 0.18, 22.20 - (3 - i) * 0.30, 22.20 - (2 - i) * 0.30 + 0.30, I.woodLight, g, { cast: false });
   }
   // trần phẳng trắng/be giật cấp nhẹ + 3 dải LED thẳng dài chạy ngang
-  hideInPlan(boxAt(20.15, 36.85, ceilY, ceilY + 0.08, 12.05, 29.4, I.ceilWhite, g, { cast: false }));
-  hideInPlan(boxAt(23.5, 33.5, ceilY - 0.14, ceilY, 14.0, 21.0, I.creamWall, g, { cast: false }));
-  for (const lz of [14.6, 17.8, 20.8]) hideInPlan(box(15.2, 0.06, 0.16, 28.5, ceilY - 0.05, lz, I.emitWhite, g, { cast: false, recv: false }));
+  hideInPlan(boxAt(24.15, 36.85, ceilY, ceilY + 0.08, 12.05, 29.4, I.ceilWhite, g, { cast: false }));
+  hideInPlan(boxAt(26.75, 34.25, ceilY - 0.14, ceilY, 14.0, 21.0, I.creamWall, g, { cast: false }));
+  for (const lz of [14.6, 17.8, 20.8]) hideInPlan(box(11.2, 0.06, 0.16, 30.5, ceilY - 0.05, lz, I.emitWhite, g, { cast: false, recv: false }));
   // giàn truss kim loại treo đèn sân khấu đen
   for (const ty of [17.75, 18.05]) {
-    const bar = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 13.0, 8), I.chrome);
-    bar.rotation.z = Math.PI / 2; bar.position.set(28.5, ty, 21.6); bar.castShadow = false; g.add(bar);
+    const bar = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 10.0, 8), I.chrome);
+    bar.rotation.z = Math.PI / 2; bar.position.set(30.5, ty, 21.6); bar.castShadow = false; g.add(bar);
   }
-  for (let tx = 22.2; tx <= 34.8; tx += 0.9) {
+  for (let tx = 25.6; tx <= 35.2; tx += 0.8) {
     const diag = box(0.04, 0.46, 0.04, tx, 17.9, 21.6, I.chrome, g, { cast: false }); diag.rotation.z = (Math.round(tx * 10) % 2 ? 1 : -1) * 0.7;
   }
-  addHangingRod(g, 22.4, ceilY, 18.05, 21.6, I.blackMetal);
-  addHangingRod(g, 34.6, ceilY, 18.05, 21.6, I.blackMetal);
+  addHangingRod(g, 25.8, ceilY, 18.05, 21.6, I.blackMetal);
+  addHangingRod(g, 35.2, ceilY, 18.05, 21.6, I.blackMetal);
   for (let i = 0; i < 8; i++) {
-    const sx = 23.0 + i * 1.55;
+    const sx = 25.4 + i * 1.45;
     const body = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.12, 0.28, 10), I.blackMetal);
     body.position.set(sx, 17.62, 21.7); body.rotation.x = 0.4; body.castShadow = false; g.add(body);
     const lens = new THREE.Mesh(new THREE.CircleGeometry(0.085, 10), I.emitWhite);
     lens.position.set(sx, 17.49, 21.84); lens.rotation.x = Math.PI / 2 + 0.4; lens.castShadow = false; g.add(lens);
   }
   // 8 loa đen treo trần + 2 máy chiếu đen + camera PTZ
-  for (const s of [[21.6, 14.6], [21.6, 17.2], [21.6, 19.8], [21.6, 22.6],
-                   [35.4, 14.6], [35.4, 17.2], [35.4, 19.8], [35.4, 22.6]]) {
+  for (const s of [[25.1, 14.6], [25.1, 17.2], [25.1, 19.8], [25.1, 22.6],
+                   [35.9, 14.6], [35.9, 17.2], [35.9, 19.8], [35.9, 22.6]]) {
     box(0.5, 0.72, 0.42, s[0], 17.9, s[1], I.blackMetal, g, { cast: false });
     addHangingRod(g, s[0], ceilY, 18.26, s[1], I.blackMetal);
   }
-  addProjector(g, 24.2, 18.3, 19.0, I.blackMetal);
-  addProjector(g, 32.8, 18.3, 19.0, I.blackMetal);
-  box(0.24, 0.22, 0.3, 28.5, 18.55, 22.8, I.whiteWall, g, { cast: false });
-  addHangingRod(g, 28.5, ceilY, 18.66, 22.8, I.blackMetal);
+  addProjector(g, 27.0, 18.3, 19.0, I.blackMetal);
+  addProjector(g, 34.0, 18.3, 19.0, I.blackMetal);
+  box(0.24, 0.22, 0.3, 30.5, 18.55, 22.8, I.whiteWall, g, { cast: false });
+  addHangingRod(g, 30.5, ceilY, 18.66, 22.8, I.blackMetal);
   // thánh giá gỗ nâu giữa mảng xám, backlit trắng
-  backlitCross(g, 28.5, stTop, 29.22, 0.40, 3.75, 2.65, 2.05, I.woodDark, I.emitWhite, 0);
+  backlitCross(g, 30.5, stTop, 29.22, 0.40, 3.75, 2.65, 2.05, I.woodDark, I.emitWhite, 0);
   // 2 vùng chiếu trắng lớn đối xứng kẹp thánh giá
-  box(3.9, 2.5, 0.05, 22.8, 17.95, 29.20, I.screenWhite, g, { cast: false, recv: false });
-  box(3.9, 2.5, 0.05, 34.2, 17.95, 29.20, I.screenWhite, g, { cast: false, recv: false });
-  for (const scx of [22.8, 34.2]) {
-    box(4.1, 0.10, 0.10, scx, 19.25, 29.17, I.blackMetal, g, { cast: false });
-    box(4.1, 0.10, 0.10, scx, 16.65, 29.17, I.blackMetal, g, { cast: false });
+  box(2.8, 2.5, 0.05, 25.9, 17.95, 29.20, I.screenWhite, g, { cast: false, recv: false });
+  box(2.8, 2.5, 0.05, 35.1, 17.95, 29.20, I.screenWhite, g, { cast: false, recv: false });
+  for (const scx of [25.9, 35.1]) {
+    box(3.0, 0.10, 0.10, scx, 19.25, 29.17, I.blackMetal, g, { cast: false });
+    box(3.0, 0.10, 0.10, scx, 16.65, 29.17, I.blackMetal, g, { cast: false });
   }
   // 5 cửa trắng khung đen dọc tường trái (cửa thứ 3 có đèn xanh dương sáng)
   const doorZ = [13.2, 15.1, 17.0, 18.9, 20.8];
   doorZ.forEach((dz, idx) => {
     const dh = 2.15, dw = 0.98;
-    box(0.08, dh + 0.16, dw + 0.16, 20.26, floorY + dh / 2, dz, I.blackMetal, g, { cast: false });
-    box(0.09, dh, dw, 20.22, floorY + dh / 2, dz, I.whiteWall, g, { cast: false });
-    box(0.10, 0.06, dw * 0.55, 20.18, floorY + 1.05, dz - 0.12, I.chrome, g, { cast: false });
-    if (idx === 0) box(0.05, 0.24, 0.5, 20.17, floorY + 1.78, dz, I.tableGray, g, { cast: false });
+    box(0.08, dh + 0.16, dw + 0.16, 24.26, floorY + dh / 2, dz, I.blackMetal, g, { cast: false });
+    box(0.09, dh, dw, 24.22, floorY + dh / 2, dz, I.whiteWall, g, { cast: false });
+    box(0.10, 0.06, dw * 0.55, 24.18, floorY + 1.05, dz - 0.12, I.chrome, g, { cast: false });
+    if (idx === 0) box(0.05, 0.24, 0.5, 24.17, floorY + 1.78, dz, I.tableGray, g, { cast: false });
     if (idx === 2) {
       const bl = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.28, 0.24), I.emitCoolBlue);
-      bl.position.set(20.18, floorY + 2.42, dz); bl.castShadow = false; g.add(bl);
+      bl.position.set(24.18, floorY + 2.42, dz); bl.castShadow = false; g.add(bl);
     }
   });
   // grand piano đen + keyboard chân X + buồng kính đựng bộ trống vỏ đỏ (góc trái sân khấu)
-  addGrandPiano(g, 22.3, stTop, 25.2);
+  addGrandPiano(g, 25.8, stTop, 25.2);
   {
-    const kx = 24.6, kz = 23.3, ky = stTop;
+    const kx = 27.6, kz = 23.3, ky = stTop;
     box(1.0, 0.06, 0.32, kx, ky + 0.74, kz, I.blackMetal, g, { cast: false });
     box(0.88, 0.03, 0.18, kx, ky + 0.785, kz + 0.02, I.ivory, g, { cast: false });
     for (const s of [-1, 1]) {
@@ -1774,11 +1774,11 @@ function hideInPlan(mesh) { mesh.userData.planHide = true; planHide.push(mesh); 
       const l2 = box(0.04, 0.95, 0.04, kx + s * 0.14, ky + 0.42, kz, I.blackMetal, g, { cast: false }); l2.rotation.z = -s * 0.44;
     }
   }
-  addDrumBooth(g, 22.9, stTop, 27.85, 2.0, 1.65, 2.2, I.drumRed);
+  addDrumBooth(g, 25.7, stTop, 27.95, 2.0, 1.65, 2.2, I.drumRed);
   // 2 loa kiểm âm sàn + 3 giá nhạc + hàng rào trụ inox dây đỏ
-  addFloorMonitor(g, 26.4, stTop, 22.75, 0);
-  addFloorMonitor(g, 30.6, stTop, 22.75, 0);
-  for (const mx of [25.4, 28.5, 31.6]) {
+  addFloorMonitor(g, 28.4, stTop, 22.75, 0);
+  addFloorMonitor(g, 32.6, stTop, 22.75, 0);
+  for (const mx of [27.4, 30.5, 33.6]) {
     const mp = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 1.15, 6), I.blackMetal);
     mp.position.set(mx, stTop + 0.58, 26.2); g.add(mp);
     const mb = box(0.52, 0.38, 0.03, mx, stTop + 1.05, 26.22, I.blackMetal, g, { cast: false }); mb.rotation.x = -0.35;
@@ -1787,23 +1787,25 @@ function hideInPlan(mesh) { mesh.userData.planHide = true; planHide.push(mesh); 
       leg.rotation.z = (k - 1) * 0.5;
     }
   }
-  for (const px of [25.4, 29.0, 32.6, 36.2]) {
+  const railX = [26.5, 29.5, 32.5, 35.5];
+  for (const px of railX) {
     const post = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.95, 10), I.inox);
     post.position.set(px, floorY + 0.48, 21.15); post.castShadow = false; g.add(post);
     const base = new THREE.Mesh(new THREE.CylinderGeometry(0.20, 0.22, 0.05, 12), I.inox);
     base.position.set(px, floorY + 0.03, 21.15); g.add(base);
   }
-  for (const px of [25.4, 29.0]) {
+  for (let j = 0; j < railX.length - 1; j++) {
+    const xa = railX[j], xb = railX[j + 1];
     const pts = [];
-    for (let i = 0; i <= 6; i++) { const t = i / 6; pts.push(new THREE.Vector3(px + t * 3.6, floorY + 0.74 - Math.sin(t * Math.PI) * 0.22, 21.15)); }
+    for (let i = 0; i <= 6; i++) { const t = i / 6; pts.push(new THREE.Vector3(xa + t * (xb - xa), floorY + 0.74 - Math.sin(t * Math.PI) * 0.22, 21.15)); }
     const rope = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 16, 0.022, 6, false), I.ropeRed);
     rope.castShadow = false; g.add(rope);
   }
   // ghế băng gỗ (pews) nâu, 2 dãy hai bên lối đi giữa, 9 hàng mỗi bên + nhãn QR sau lưng
   for (let r = 0; r < 9; r++) {
     const z = 13.55 + r * 0.95;
-    addPew(g, 21.2, 27.0, z, floorY, true);
-    addPew(g, 30.0, 35.8, z, floorY, true);
+    addPew(g, 25.0, 29.8, z, floorY, true);
+    addPew(g, 31.2, 36.0, z, floorY, true);
   }
 }
 
@@ -1814,14 +1816,15 @@ function addInteriorLight(x, y, z, color, intensity, dist) {
   scene.add(l);
   return l;
 }
-addInteriorLight(28.0, 12.6, 8.6, 0xf4f1ea, 85, 22);        // sảnh tầng 3
-addInteriorLight(28.5, 12.4, 20.5, 0xffe7c4, 130, 30);      // Hall of Hope
-addInteriorLight(28.5, 12.4, 17.0, 0xffe7c4, 80, 26);
-addInteriorLight(14.0, 13.0, 13.5, 0xfff0dc, 150, 32);      // Agape Sanctuary (giữa)
-addInteriorLight(14.0, 12.6, 19.0, 0xffffff, 110, 26);      // Agape gần sân khấu
-addInteriorLight(28.5, 17.4, 21.0, 0xfff3df, 135, 30);      // Faith Sanctuary
-addInteriorLight(28.5, 17.4, 15.5, 0xfff3df, 90, 26);
-addInteriorLight(36.0, 11.5, 21.0, 0x2a7dff, 22, 8);        // hắt xanh thánh giá Hall of Hope
+addInteriorLight(30.5, 12.6, 7.6, 0xf4f1ea, 85, 22);        // sảnh tầng 3
+addInteriorLight(30.5, 12.4, 21.0, 0xffe7c4, 130, 30);      // Hall of Hope
+addInteriorLight(30.5, 12.4, 17.5, 0xffe7c4, 80, 26);
+addInteriorLight(16.0, 13.0, 10.5, 0xfff0dc, 140, 30);      // Agape Sanctuary (trước)
+addInteriorLight(16.0, 13.0, 17.0, 0xfff0dc, 150, 32);      // Agape Sanctuary (giữa)
+addInteriorLight(16.0, 12.6, 24.0, 0xffffff, 110, 26);      // Agape gần sân khấu
+addInteriorLight(30.5, 17.4, 21.0, 0xfff3df, 135, 30);      // Faith Sanctuary
+addInteriorLight(30.5, 17.4, 15.5, 0xfff3df, 90, 26);
+addInteriorLight(36.3, 11.5, 21.4, 0x2a7dff, 22, 8);        // hắt xanh thánh giá Hall of Hope
 
 
 const cores = new THREE.Group(); cores.name = 'cores'; MODEL.add(cores);
