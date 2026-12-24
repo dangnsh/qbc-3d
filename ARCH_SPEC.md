@@ -62,23 +62,37 @@ Three.js: **X** = dọc mặt phố (trái→phải khi đứng ngoài nhìn và
 
 ### C2. Phân chia mặt bằng tầng 3–4 (ĐO TỪ BẢN ĐỒ — đã sửa sau khi anh Đăng chỉ ra tỷ lệ sai)
 
-Đo trên bản đồ (`floor3_band` của pdf page 1, hệ trục hình bình hành, nhờ agy đo px):
+**Đã LÀM PHẲNG (rectify) bản đồ trang 1** bằng phép nghịch đảo phối cảnh xiên (shear 4,417 px/đơn vị theo trục sâu; 6,057 px/đơn vị theo trục ngang — lấy khung sàn tầng 4 = 44×24 đơn vị làm chuẩn) → ảnh top-down `refs/f3_rect_grid.png` (có lưới đỏ u 0→65, lưới xanh v 0→30; v=0 mép SAU, v tăng ra TRƯỚC) và bảng đo `refs/f3_rect_measured.md`.
 
-| Khối | Bề ngang (% dải, max) | Chiều sâu (% dải) | Trục dài | Diện tích ước |
+Quy đổi: **x = 0,6567·u ; z = 6 + 0,75·(32 − v)** (plate 44 m × 24 m).
+
+### Bố cục tầng 3 ĐÚNG theo bản đồ (đã sửa — bản trước sai)
+
+| Phòng | u (0..65) | v (0= sau) | x (m) | z (m) |
 |---|---|---|---|---|
-| **AGAPE SANCTUARY** | ~49% (TB 42%) | **~99–100%** (hết chiều sâu, chạm mép trước) | **DỌC** | lớn hơn |
-| **HALL OF HOPE** | ~38% | **~48%** | **NGANG** | nhỏ hơn ~**2,3×** |
+| AGAPE SANCTUARY | 8..34 | 1..32 | 5,0..22,3 | 6..29,25 |
+| HALL OF HOPE | 42..67 | 7,5..24 | 27,6..44,0 | 12,0..24,4 |
+| STAIR ACCESS (sau-trái) | 2..7,5 | 1..7,5 | 1,3..5,0 | 24,4..29,25 |
+| STAIR ACCESS (trước-trái) | 2..7,5 | 26,5..32 | 1,3..5,0 | 6..10,1 |
+| STAIR ACCESS (sau-phải) | 56..67 | 4,5..7 | 36,8..44,0 | 24,75..26,6 |
+| WC ×3 (cụm sau-giữa) | 30,5..43 | 1..7,5 | 22,3..28,2 | 24,4..29,25 |
+| 03-04 | 43..51,5 | 1..5 | 28,2..33,8 | 26,25..29,25 |
+| 03-05 | 52..62 | 1..4,5 | 34,1..40,7 | 26,6..29,25 |
+| NURSING ROOM | 34,5..38,5 | 9..13,5 | 22,7..25,3 | 19,9..23,25 |
+| CRADLE ROOM | 34,5..38,5 | 19..30,5 | 22,7..25,3 | 7,1..15,75 |
+| 03-01 | 42..48,5 | 24..28,5 | 27,6..31,8 | 8,6..12,0 |
+| 03-02 | 49..55,5 | 24..28,5 | 32,2..36,4 | 8,6..12,0 |
+| JAM ROOM | 55,5..67 | 24..31 | 36,4..44,0 | 6,75..12,0 |
+| LOBBY / hành lang dọc | 38,5..42 | 7,5..31 | 25,3..27,6 | 6,75..24,4 |
+| LOBBY mở rộng | 34..42 | 15,75..19 | 22,3..27,6 | 15,75..19,9 |
+| Hành lang sau | 35..56 | 5..7,5 | 23,0..36,8 | 24,4..26,25 |
+| Hành lang trước | 38,5..58,5 | 28,5..31 | 25,3..38,4 | 6,75..8,6 |
 
-⇒ **Agape lớn hơn Hall of Hope ≈ 2,3–2,4 lần**, Agape rộng và chiếm gần hết chiều sâu + nhô ra phía trước; Hall of Hope nhỏ hơn, trục dài chạy ngang.
-
-- **L3 — AGAPE SANCTUARY**: x ∈ [8, 24], z ∈ [6, 30] (16 m × 24 m = 384 m²), chiếm trọn nửa trái, nhô ra trước.
-- **L3 — HALL OF HOPE**: x ∈ [24, 37], z ∈ [15, 27] (13 m × 12 m = 156 m²). Tỷ lệ 384/156 ≈ **2,46×** (khớp đo → 2,3).
-- Phòng phụ + sảnh tầng 3 (dải phải còn lại):
-  - Dải sau z ∈ [6, 15] (8 m): **sảnh/lối vào** z ∈ [6, 9] (dải trước vách kính), **NURSING ROOM / CRADLE ROOM / 03-04 / 03-05** z ∈ [9, 15].
-  - Dải trước z ∈ [27, 30]: **03-01, 03-02, JAM ROOM**.
-  - WC×3 + 1 LIFTS (trước-trái) + 4 STAIR ACCESS: giữ nguyên vị trí cores (x 0..8 và 37..44).
-- **L4 — theo cùng mạch**: **FAITH SANCTUARY** x ∈ [24, 37], z ∈ [12, 30]; **OPEN COURTYARD** x ∈ [8, 24], z ∈ [10, 30] (lộ thiên); **ROOF TERRACE** x ∈ [8, 24], z ∈ [6, 10]; CRADLE ROOM + 04-01 ở dải x 24..37, z ∈ [6, 12].
+- **Agape 17,3 × 23,25 m ≈ 402 m²**; **Hall of Hope 16,4 × 12,4 m ≈ 203 m²** → tỷ lệ **≈ 2,0×** (đo trực tiếp trên bản đồ: 2,08–2,3×). Agape chiếm nửa trái & nhô ra trước; Hall of Hope là khối giữa–phải (không sát mép sau: sau nó là 03-04/03-05 + STAIR).
+- **LIFTS không nằm ở tầng 3** (bản đồ không có biểu tượng thang máy trên mặt bằng tầng 3 — chỉ còn lại hành lang); giữ LIFTS ở lõi trái (x 0..7, z 8..14) như lối thông tầng.
+- **L4 — theo cùng mạch**: **FAITH SANCTUARY** x ∈ [24, 44], z ∈ [12, 30]; **OPEN COURTYARD** x ∈ [0, 24], z ∈ [10, 30] (lộ thiên); **ROOF TERRACE** x ∈ [0, 24], z ∈ [6, 10]; CRADLE ROOM + 04-01 ở dải x 24..44, z ∈ [6, 12]. (L4 sẽ được đo lại theo cùng phương pháp ở bước sau.)
 - **Chế độ xem mặt bằng (chọn 1 tầng / "Cắt mái + vỏ ngoài")**: PHẢI ẩn toàn bộ trần (trần đen Hall of Hope, trần cong Agape, trần L4, trần sảnh) để nhìn thấy nội thất bên trong.
+- **Preset**: phải có cả `Nhập Agape Sanctuary` và `Nhập Hall of Hope` (hiện thiếu nút Hall of Hope).
 - Cao độ tầng: L1 y ∈ [0, 4.6]; L2 [4.6, 8.6]; L3 [8.6, 15.2] (hội trường cao); L4 [15.2, 19.4]; diềm chữ trắng (bản sàn dưới khối kính) y ∈ [8.0, 8.9]; diềm đỉnh khối kính (cong góc trái) y ∈ [15.2, 15.8]; đỉnh tường thánh giá 20.6 m (cao hơn parapet khối xám 19.4).
 - Thánh giá trên tường trắng (mặt z = 5.0): trục đứng x = 40.5, bề rộng nét 1.1 m, từ y = 8.5 → 20.0; cánh ngang y = 15.6, dài 6.0 m. Viền khung 0.12 m màu `#33383c`, lòng xám nhạt `#c9d0d4`.
 - Hàng cây lá đỏ: dải x ∈ [0, 44], z = 0.9, cao 1.2 m, màu `#6b2f3a`.
