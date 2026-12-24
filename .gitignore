@@ -1,0 +1,7 @@
+run.log
+run2.log
+*.bak*
+refs/
+BUILD_BRIEF.md
+INTERIOR_BRIEF.md
+verify.mjs
